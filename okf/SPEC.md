@@ -35,9 +35,8 @@ formats that are:
 
 There is already a format with every one of these properties, supported
 by every device on earth: **HTML**. The format is minimally opinionated.
-It standardizes only the small set of structural conventions needed to
-make a knowledge corpus *self-describing* — anything beyond that is left
-to the producer, and most of it is left to the browser.
+It standardizes on using the HTML specification to make a knowledge corpus
+*self-describing* — anything beyond that is left to the producer.
 
 ### Goals
 
@@ -78,8 +77,8 @@ to the producer, and most of it is left to the browser.
 - **Body** — The `<body>` of the document: its content.
 - **Link** — A standard HTML `<a href>` from one concept to another, used
   to express relationships beyond the implicit parent/child hierarchy.
-- **Citation** — A link from a concept to an external source that
-  supports a claim in the body.
+- **Citation** — A `<cite>` wrapping an `<a href>` from a concept to an
+  external source that supports a claim in the body.
 
 ---
 
@@ -315,20 +314,26 @@ to advertise its structure to crawlers for decades; here it is simply
 written as a browsable HTML page.
 
 The body uses one or more sections, each grouping concepts under a
-heading:
+heading. HTML5's semantic elements (`<section>`, `<article>`, `<nav>`) are
+the natural way to segregate these groups; a plain `<div>` is always
+available as a fallback.
 
 ```html
 <body>
-  <h1>Section / Group Heading</h1>
-  <ul>
-    <li><a href="relative-url-1">Title 1</a> — short description of item 1</li>
-    <li><a href="relative-url-2">Title 2</a> — short description of item 2</li>
-  </ul>
+  <section>
+    <h1>Section / Group Heading</h1>
+    <ul>
+      <li><a href="relative-url-1">Title 1</a> — short description of item 1</li>
+      <li><a href="relative-url-2">Title 2</a> — short description of item 2</li>
+    </ul>
+  </section>
 
-  <h1>Another Section</h1>
-  <ul>
-    <li><a href="subdir/sitemap.html">Subdirectory</a> — short description of the subdirectory</li>
-  </ul>
+  <section>
+    <h1>Another Section</h1>
+    <ul>
+      <li><a href="subdir/sitemap.html">Subdirectory</a> — short description of the subdirectory</li>
+    </ul>
+  </section>
 </body>
 ```
 
@@ -348,13 +353,13 @@ date-grouped entries, newest first:
 <body>
   <h1>Directory Update Log</h1>
 
-  <h2>2026-05-22</h2>
+  <h2><time datetime="2026-05-22T14:30-07:00">2026-05-22, 2:30pm PDT</time></h2>
   <ul>
     <li><strong>Update</strong>: Added new BigQuery table reference for <a href="/tables/customer-metrics.html">Customer Metrics</a>.</li>
     <li><strong>Creation</strong>: Established the <a href="/playbooks/dataplex.html">Dataplex Playbook</a>.</li>
   </ul>
 
-  <h2>2026-05-15</h2>
+  <h2><time datetime="2026-05-15">2026-05-15</time></h2>
   <ul>
     <li><strong>Initialization</strong>: Created foundational directory structure.</li>
     <li><strong>Update</strong>: Added progressive-disclosure guidelines to the root <a href="/sitemap.html">sitemap</a>.</li>
@@ -362,9 +367,15 @@ date-grouped entries, newest first:
 </body>
 ```
 
-Date headings MUST use ISO 8601 `YYYY-MM-DD` form. Log entries are prose;
-the leading bold word (`Update`, `Creation`, `Deprecation`, etc.) is a
-convention, not a requirement.
+Date headings SHOULD use the HTML `<time>` element with a machine-readable
+ISO 8601 `datetime` attribute. That value MAY be a plain date
+(`2026-05-22`) or a full timestamp with a time and UTC offset
+(`2026-05-22T14:30-07:00`) — so a scope updated several times in a single
+day can record each entry precisely, timezone included. (The `<time>`
+element happily carries the offset that the long-removed
+`<input type="datetime">` never could.) The human-visible heading text is
+free-form. Log entries are prose; the leading bold word (`Update`,
+`Creation`, `Deprecation`, etc.) is a convention, not a requirement.
 
 ---
 

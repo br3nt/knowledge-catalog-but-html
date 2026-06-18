@@ -8,6 +8,13 @@
 > that once you do, the format stops being a specification you have to invent and
 > becomes a thing the web already standardised decades ago.
 
+> *Yes — this README and [`SPEC.md`](SPEC.md) are themselves still markdown,
+> not HTML.* The lightest-touch transformation stops at the format it
+> *describes*: the **bundles** are HTML, while the prose *about* the format
+> stays in the medium git hosts render inline. Converting the docs too would
+> prove the point twice over — and arguably should — but for now consider it
+> the one honest exception to "everything is HTML."
+
 OKF set out to be a **universal, vendor-neutral** way to represent knowledge: not
 tied to any agent, framework, model provider, or serving system. The goal was
 that anyone could produce it (people by hand, agents, export pipelines, scripts)
