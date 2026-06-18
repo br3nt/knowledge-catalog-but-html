@@ -6,6 +6,8 @@ This is a fork of Google's [knowledge-catalog](https://github.com/GoogleCloudPla
 
 It is, to be clear, **tongue-in-cheek** — a fork made to land a point, not a bid to replace anyone's catalog. The joke only works because it keeps turning out to be true.
 
+📝 **The full story:** [OKF is just HTML with extra steps](https://br3nt.github.io/2026/06/18/okf-is-just-html-with-extra-steps.html) — the blog post that kicked this off.
+
 ## The argument
 
 OKF wants a knowledge format that is readable by humans, parseable by agents, diffable in version control, and portable across tools and time. HTML is all of those already:
