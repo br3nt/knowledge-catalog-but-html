@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Votes</title>
+  <meta name="type" content="BigQuery Table">
+  <meta name="description" content="This table contains information about votes cast on posts within the">
+  <link rel="describes" href="https://bigquery.googleapis.com/v2/projects/bigquery-public-data/datasets/stackoverflow/tables/votes">
+  <meta name="keywords" content="votes, posts, stackoverflow, community, engagement, schema, data dump">
+  <meta name="last-modified" content="2026-05-28T23:36:03+00:00">
+  <style>body{font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem;color:#1a1a1a}h1{font-size:1.5rem;border-bottom:1px solid #eee;padding-bottom:.2rem}h2{font-size:1.2rem}table{border-collapse:collapse;width:100%;margin:1rem 0}th,td{border:1px solid #ddd;padding:.4rem .6rem;text-align:left}th{background:#f6f8fa}code{background:#f6f8fa;padding:.1rem .3rem;border-radius:3px;font:.9em ui-monospace,Menlo,Consolas,monospace}pre{background:#f6f8fa;padding:.8rem;overflow:auto;border-radius:6px}pre code{background:none;padding:0}a{color:#0366d6}</style>
+</head>
+<body>
+<p>This table, <code>votes</code>, from the <a href="../datasets/stackoverflow.html">stackoverflow</a> dataset, records individual voting events on various posts (questions, answers, etc.) within the Stack Overflow platform. Each row represents a single vote, providing details such as the unique vote identifier, the timestamp of the vote, the ID of the post that received the vote, and the type of vote (e.g., upvote, downvote, favorite). This table is crucial for analyzing user engagement, post popularity, and the overall quality assessment mechanisms within the Stack Overflow community. The grain of this table is one row per vote event, and it captures historical voting data from its creation date up to the last modification.</p>
+<h1>Schema</h1>
+<ul><li><code>id</code> (INTEGER) - Unique identifier for the vote.</li><li><code>post_id</code> (INTEGER) - The ID of the post to which the vote was cast. Links to <code>posts_questions</code> or <code>posts_answers</code> tables.</li><li><code>vote_type_id</code> (INTEGER) - The type of vote. See the <a href="../references/vote_types.html">Vote Types reference</a> for a comprehensive list.</li><li><code>user_id</code> (INTEGER) - The ID of the user who cast the vote. Present only if <code>VoteTypeId</code> is <code>5</code> (Favorite/Bookmark) or <code>8</code> (BountyStart); -1 if user is deleted. Nullable. Links to the <code>users</code> table.</li><li><code>creation_date</code> (TIMESTAMP) - The date when the vote was cast. Time data is purposefully removed to protect user privacy.</li><li><code>bounty_amount</code> (INTEGER) - The amount of bounty associated with the vote. Present only if <code>VoteTypeId</code> is <code>8</code> (BountyStart) or <code>9</code> (BountyClose). Nullable.</li></ul>
+<h1>Common query patterns</h1>
+<pre><code>-- Get the total number of votes for each vote type
+SELECT
+  vote_type_id,
+  COUNT(id) AS total_votes
+FROM
+  `bigquery-public-data.stackoverflow.votes`
+GROUP BY
+  vote_type_id
+ORDER BY
+  total_votes DESC;</code></pre>
+<pre><code>-- Find the top 10 most voted posts by summing up all votes (assuming all vote_type_ids contribute positively)
+SELECT
+  post_id,
+  COUNT(id) AS total_votes
+FROM
+  `bigquery-public-data.stackoverflow.votes`
+GROUP BY
+  post_id
+ORDER BY
+  total_votes DESC
+LIMIT 10;</code></pre>
+<pre><code>-- Count votes over time
+SELECT
+  DATE(creation_date) AS vote_date,
+  COUNT(id) AS daily_votes
+FROM
+  `bigquery-public-data.stackoverflow.votes`
+WHERE
+  creation_date &gt;= \'2020-01-01\' AND creation_date &lt; \'2021-01-01\'
+GROUP BY
+  vote_date
+ORDER BY
+  vote_date;</code></pre>
+<h1>Citations</h1>
+<p>[1] <a href="https://bigquery.googleapis.com/v2/projects/bigquery-public-data/datasets/stackoverflow/tables/votes">BigQuery Public Dataset: Stack Overflow Votes Table</a> [2] <a href="https://meta.stackexchange.com/questions/2677/database-schema-documentation-for-the-public-data-dump-and-sede">Database schema documentation for the public data dump and SEDE</a></p>
+</body>
+</html>

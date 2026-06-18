@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bitcoin Transactions</title>
+  <meta name="type" content="BigQuery Table">
+  <meta name="description" content="A comprehensive table detailing all transactions on the Bitcoin blockchain.">
+  <link rel="describes" href="https://bigquery.googleapis.com/v2/projects/bigquery-public-data/datasets/crypto_bitcoin/tables/transactions">
+  <meta name="keywords" content="bitcoin, blockchain, transactions, crypto, public data, etl">
+  <meta name="last-modified" content="2026-05-28T22:45:04+00:00">
+  <style>body{font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem;color:#1a1a1a}h1{font-size:1.5rem;border-bottom:1px solid #eee;padding-bottom:.2rem}h2{font-size:1.2rem}table{border-collapse:collapse;width:100%;margin:1rem 0}th,td{border:1px solid #ddd;padding:.4rem .6rem;text-align:left}th{background:#f6f8fa}code{background:#f6f8fa;padding:.1rem .3rem;border-radius:3px;font:.9em ui-monospace,Menlo,Consolas,monospace}pre{background:#f6f8fa;padding:.8rem;overflow:auto;border-radius:6px}pre code{background:none;padding:0}a{color:#0366d6}</style>
+</head>
+<body>
+<p>The <code>transactions</code> table in the <a href="../datasets/crypto_bitcoin.html">crypto_bitcoin</a> dataset provides a complete record of every transaction ever processed on the Bitcoin blockchain. Each row represents a single transaction, offering granular details such as its hash, size, associated <a href="blocks.html">block</a> information (hash, number, timestamp), and the total input and output values. Importantly, it includes detailed arrays for both <a href="inputs.html">inputs</a> and <a href="outputs.html">outputs</a>, each specifying spent transaction details, script information, involved addresses, and values. This table is essential for in-depth analysis of transaction flows, tracing funds, and understanding the economic activity within the Bitcoin network. The grain is one row per transaction, with data spanning the entire history of the Bitcoin blockchain, partitioned by <code>block_timestamp_month</code>.</p>
+<h1>Schema</h1>
+<ul><li><code>hash</code> STRING REQUIRED: The hash of this transaction</li><li><code>size</code> INTEGER: The size of this transaction in bytes</li><li><code>virtual_size</code> INTEGER: The virtual transaction size (differs from size for witness transactions)</li><li><code>version</code> INTEGER: Protocol version specified in block which contained this transaction</li><li><code>lock_time</code> INTEGER: Earliest time that miners can include the transaction in their hashing of the Merkle root to attach it in the latest block of the blockchain</li><li><code>block_hash</code> STRING REQUIRED: Hash of the block which contains this transaction</li><li><code>block_number</code> INTEGER REQUIRED: Number of the block which contains this transaction</li><li><code>block_timestamp</code> TIMESTAMP REQUIRED: Timestamp of the block which contains this transaction</li><li><code>block_timestamp_month</code> DATE REQUIRED: Month of the block which contains this transaction</li><li><code>input_count</code> INTEGER: The number of inputs in the transaction</li><li><code>output_count</code> INTEGER: The number of outputs in the transaction</li><li><code>input_value</code> NUMERIC: Total value of inputs in the transaction</li><li><code>output_value</code> NUMERIC: Total value of outputs in the transaction</li><li><code>is_coinbase</code> BOOLEAN: True if this transaction is a coinbase transaction</li><li><code>fee</code> NUMERIC: The fee paid by this transaction</li><li><code>inputs</code> RECORD REPEATED: Transaction inputs</li><li><code>index</code> INTEGER REQUIRED: 0-indexed number of an input within a transaction</li><li><code>spent_transaction_hash</code> STRING: The hash of the transaction which contains the output that this input spends</li><li><code>spent_output_index</code> INTEGER: The index of the output this input spends</li><li><code>script_asm</code> STRING: Symbolic representation of the bitcoin's script language op-codes</li><li><code>script_hex</code> STRING: Hexadecimal representation of the bitcoin's script language op-codes</li><li><code>sequence</code> INTEGER: A number intended to allow unconfirmed time-locked transactions to be updated before being finalized</li><li><code>required_signatures</code> INTEGER: The number of signatures required to authorize the spent output</li><li><code>type</code> STRING: The address type of the spent output</li><li><code>addresses</code> STRING REPEATED: Addresses which own the spent output</li><li><code>value</code> NUMERIC: The value in base currency attached to the spent output</li><li><code>outputs</code> RECORD REPEATED: Transaction outputs</li><li><code>index</code> INTEGER REQUIRED: 0-indexed number of an output within a transaction</li><li><code>script_asm</code> STRING: Symbolic representation of the bitcoin's script language op-codes</li><li><code>script_hex</code> STRING: Hexadecimal representation of the bitcoin's script language op-codes</li><li><code>required_signatures</code> INTEGER: The number of signatures required to authorize spending of this output</li><li><code>type</code> STRING: The address type of the output</li><li><code>addresses</code> STRING REPEATED: Addresses which own this output</li><li><code>value</code> NUMERIC: The value in base currency attached to this output</li></ul>
+<h1>Common query patterns</h1>
+<pre><code>-- Get the total number of transactions per day
+SELECT
+    DATE(block_timestamp) AS transaction_date,
+    COUNT(hash) AS transaction_count
+FROM
+    `bigquery-public-data.crypto_bitcoin.transactions`
+WHERE
+    block_timestamp BETWEEN '2023-01-01' AND '2023-01-31'
+GROUP BY
+    transaction_date
+ORDER BY
+    transaction_date DESC;</code></pre>
+<pre><code>-- Find transactions involving a specific address as an output
+SELECT
+    t.hash AS transaction_hash,
+    t.block_timestamp
+FROM
+    `bigquery-public-data.crypto_bitcoin.transactions` AS t,
+    UNNEST(t.outputs) AS output
+WHERE
+    '1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa' IN UNNEST(output.addresses)
+LIMIT 10;</code></pre>
+<pre><code>-- Calculate the total fees collected in a given month
+SELECT
+    FORMAT_TIMESTAMP('%Y-%m', block_timestamp) AS transaction_month,
+    SUM(fee) AS total_fee
+FROM
+    `bigquery-public-data.crypto_bitcoin.transactions`
+WHERE
+    block_timestamp BETWEEN '2023-01-01' AND '2023-01-31'
+GROUP BY
+    transaction_month;</code></pre>
+<pre><code>-- Find duplicate transactions (anomaly detection)
+SELECT
+   *
+FROM (
+ SELECT
+   hash,
+   COUNT(hash) AS dup_transaction_count
+ FROM
+   `bigquery-public-data.crypto_bitcoin.transactions`
+ GROUP BY
+   hash)
+WHERE
+ dup_transaction_count &gt; 1</code></pre>
+<h1>Citations</h1>
+<p>[1] <a href="https://bigquery.googleapis.com/v2/projects/bigquery-public-data/datasets/crypto_bitcoin/tables/transactions">Bitcoin Transactions</a> [2] <a href="https://github.com/blockchain-etl/bitcoin-etl">Bitcoin ETL</a> [3] <a href="https://cloud.google.com/blog/products/gcp/bitcoin-in-bigquery-blockchain-analytics-on-public-data">Bitcoin in BigQuery: blockchain analytics on public data</a></p>
+</body>
+</html>

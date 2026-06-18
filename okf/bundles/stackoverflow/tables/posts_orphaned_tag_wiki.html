@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Orphaned Tag Wiki Posts</title>
+  <meta name="type" content="BigQuery Table">
+  <meta name="description" content="This table contains Tag Wiki posts that are no longer associated with">
+  <link rel="describes" href="https://bigquery.googleapis.com/v2/projects/bigquery-public-data/datasets/stackoverflow/tables/posts_orphaned_tag_wiki">
+  <meta name="keywords" content="stackoverflow, posts, tag, wiki, orphaned">
+  <meta name="last-modified" content="2026-05-28T23:27:56+00:00">
+  <style>body{font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem;color:#1a1a1a}h1{font-size:1.5rem;border-bottom:1px solid #eee;padding-bottom:.2rem}h2{font-size:1.2rem}table{border-collapse:collapse;width:100%;margin:1rem 0}th,td{border:1px solid #ddd;padding:.4rem .6rem;text-align:left}th{background:#f6f8fa}code{background:#f6f8fa;padding:.1rem .3rem;border-radius:3px;font:.9em ui-monospace,Menlo,Consolas,monospace}pre{background:#f6f8fa;padding:.8rem;overflow:auto;border-radius:6px}pre code{background:none;padding:0}a{color:#0366d6}</style>
+</head>
+<body>
+<p>This table, part of the public <a href="../datasets/stackoverflow.html">Stack Overflow dataset</a>, contains posts that were originally created as Tag Wikis but are no longer linked to an existing tag within the Stack Overflow platform. These 'orphaned' Tag Wiki entries typically describe the purpose and usage of a specific programming language, technology, or concept. Each row represents a single Tag Wiki post, identified by a unique <code>id</code>. The <code>post_type_id</code> for these entries is typically <code>3</code>. The table includes the body of the wiki, creation dates, and metadata about the last editor and activity. It can be used to analyze historical Tag Wiki content that has become disassociated from its original tag.</p>
+<h1>Schema</h1>
+<ul><li><code>id</code>: Unique identifier for the post.</li><li><code>title</code>: Title of the post (often null for Tag Wikis).</li><li><code>body</code>: The main content of the Tag Wiki, often including HTML.</li><li><code>accepted_answer_id</code>: (Always null for this post type).</li><li><code>answer_count</code>: (Always null for this post type).</li><li><code>comment_count</code>: Number of comments on the post.</li><li><code>community_owned_date</code>: Timestamp when the post became community-owned.</li><li><code>creation_date</code>: Timestamp when the post was created.</li><li><code>favorite_count</code>: Number of times the post has been favorited.</li><li><code>last_activity_date</code>: Timestamp of the last activity on the post.</li><li><code>last_edit_date</code>: Timestamp of the last edit to the post.</li><li><code>last_editor_display_name</code>: Display name of the last user to edit the post.</li><li><code>last_editor_user_id</code>: User ID of the last user to edit the post.</li><li><code>owner_display_name</code>: Display name of the user who owns the post.</li><li><code>owner_user_id</code>: User ID of the user who owns the post.</li><li><code>parent_id</code>: (Always null for this post type).</li><li><code>post_type_id</code>: Type of the post. For this table, it's typically <code>3</code> (Tag Wiki).</li><li><code>score</code>: The score of the post.</li><li><code>tags</code>: Tags associated with the post (often null as these are orphaned).</li><li><code>view_count</code>: Number of times the post has been viewed.</li></ul>
+<h1>Common query patterns</h1>
+<pre><code>SELECT
+    id,
+    creation_date,
+    body
+  FROM
+    `bigquery-public-data.stackoverflow.posts_orphaned_tag_wiki`
+  WHERE
+    creation_date &lt; '2015-01-01'
+  LIMIT 100;</code></pre>
+<pre><code>SELECT
+    id,
+    body
+  FROM
+    `bigquery-public-data.stackoverflow.posts_orphaned_tag_wiki`
+  WHERE
+    id = 4164933;</code></pre>
+<pre><code>SELECT
+    count(id) AS total_orphaned_tag_wikis
+  FROM
+    `bigquery-public-data.stackoverflow.posts_orphaned_tag_wiki`;</code></pre>
+<h1>Citations</h1>
+<p>[1] <a href="https://bigquery.googleapis.com/v2/projects/bigquery-public-data/datasets/stackoverflow/tables/posts_orphaned_tag_wiki">BigQuery Public Data: Stack Overflow posts_orphaned_tag_wiki</a> [2] <a href="https://stackoverflow.com/">Stack Overflow</a></p>
+</body>
+</html>

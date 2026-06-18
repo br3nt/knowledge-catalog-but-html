@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stack Overflow Public Dataset</title>
+  <meta name="type" content="BigQuery Dataset">
+  <meta name="description" content="The Stack Overflow public dataset contains a variety of tables related">
+  <link rel="describes" href="https://bigquery.googleapis.com/v2/projects/bigquery-public-data/datasets/stackoverflow">
+  <meta name="keywords" content="Stack Overflow, public data, community, Q&amp;A">
+  <meta name="last-modified" content="2026-05-28T23:25:15+00:00">
+  <style>body{font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem;color:#1a1a1a}h1{font-size:1.5rem;border-bottom:1px solid #eee;padding-bottom:.2rem}h2{font-size:1.2rem}table{border-collapse:collapse;width:100%;margin:1rem 0}th,td{border:1px solid #ddd;padding:.4rem .6rem;text-align:left}th{background:#f6f8fa}code{background:#f6f8fa;padding:.1rem .3rem;border-radius:3px;font:.9em ui-monospace,Menlo,Consolas,monospace}pre{background:#f6f8fa;padding:.8rem;overflow:auto;border-radius:6px}pre code{background:none;padding:0}a{color:#0366d6}</style>
+</head>
+<body>
+<p>The Stack Overflow public dataset in BigQuery provides a comprehensive collection of data from the popular question and answer platform. This dataset is a valuable resource for researchers and developers interested in analyzing trends in programming questions, user interactions, and the evolution of technology discussions. It encompasses various aspects of the platform, including user profiles, questions, answers, comments, votes, badges awarded, and associated tags.</p>
+<p>This dataset was last updated on 2022-11-25, and it is important to note that it is no longer actively maintained. Despite this, it remains a rich historical archive of Stack Overflow activity. The dataset is hosted in the <code>US</code> multi-region.</p>
+<h1>Schema</h1>
+<p>As a BigQuery Dataset, <code>stackoverflow</code> serves as a container for numerous tables rather than having a schema itself. The tables within this dataset collectively represent the structure of Stack Overflow data. Key tables include:</p>
+<ul><li><a href="../tables/badges.html">badges</a>: Information about badges awarded to users.</li><li><a href="../tables/comments.html">comments</a>: User comments on posts.</li><li><a href="../tables/post_history.html">post_history</a>: Historical revisions and events for posts.</li><li><a href="../tables/posts_answers.html">posts_answers</a>: Detailed information about answers.</li><li><a href="../tables/posts_questions.html">posts_questions</a>: Detailed information about questions.</li><li><a href="../tables/tags.html">tags</a>: Information about tags used to categorize posts.</li><li><a href="../tables/users.html">users</a>: User profiles and statistics.</li><li><a href="../tables/votes.html">votes</a>: Records of upvotes and downvotes on posts and comments.</li></ul>
+<h1>Common query patterns</h1>
+<p>List all tables within the <code>stackoverflow</code> dataset:</p>
+<pre><code>SELECT table_id
+FROM `bigquery-public-data.stackoverflow.INFORMATION_SCHEMA.TABLES`
+WHERE table_schema = 'stackoverflow';</code></pre>
+<p>Example of querying the <code>posts_questions</code> table:</p>
+<pre><code>SELECT
+  id,
+  title,
+  view_count,
+  creation_date
+FROM
+  `bigquery-public-data.stackoverflow.posts_questions`
+WHERE
+  creation_date BETWEEN '2021-01-01' AND '2021-01-31'
+ORDER BY
+  view_count DESC
+LIMIT 5;</code></pre>
+<h1>Citations</h1>
+<p>[1] <a href="https://bigquery.googleapis.com/v2/projects/bigquery-public-data/datasets/stackoverflow">Stack Overflow Public Dataset</a> [2] <a href="https://stackoverflow.com/">Stack Overflow Official Website</a></p>
+</body>
+</html>

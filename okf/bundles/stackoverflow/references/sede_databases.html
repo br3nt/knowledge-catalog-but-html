@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SEDE Databases</title>
+  <meta name="type" content="Reference">
+  <meta name="description" content="Details the structure of the internal SEDE database metadata table.">
+  <link rel="describes" href="https://meta.stackexchange.com/questions/2677/database-schema-documentation-for-the-public-data-dump-and-sede">
+  <meta name="keywords" content="SEDE, internal, databases, schema, data dump">
+  <meta name="last-modified" content="2026-05-28T23:36:12+00:00">
+  <style>body{font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem;color:#1a1a1a}h1{font-size:1.5rem;border-bottom:1px solid #eee;padding-bottom:.2rem}h2{font-size:1.2rem}table{border-collapse:collapse;width:100%;margin:1rem 0}th,td{border:1px solid #ddd;padding:.4rem .6rem;text-align:left}th{background:#f6f8fa}code{background:#f6f8fa;padding:.1rem .3rem;border-radius:3px;font:.9em ui-monospace,Menlo,Consolas,monospace}pre{background:#f6f8fa;padding:.8rem;overflow:auto;border-radius:6px}pre code{background:none;padding:0}a{color:#0366d6}</style>
+</head>
+<body>
+<p>This internal table in the Stack Exchange Data Explorer (SEDE) provides metadata about each Stack Exchange site\'s database within SEDE.</p>
+<h2>Schema</h2>
+<ul><li><code>database_id</code> (INTEGER) - Unique identifier for the database.</li><li><code>database_name</code> (STRING) - The name of the database.</li><li><code>site_name</code> (STRING) - The short name of the site.</li><li><code>tiny_name</code> (STRING) - A very short name for the site.</li><li><code>long_name</code> (STRING) - The full name of the site.</li><li><code>site_type</code> (STRING) - Type of site, either \'main_site\' or \'meta_site\'.</li><li><code>site_url</code> (STRING) - The base URL of the Stack Exchange site.</li><li><code>sede_url</code> (STRING) - The URL to the site\'s data in SEDE.</li><li><code>api_site_parameter</code> (STRING) - The parameter used for the site in the Stack Exchange API.</li><li><code>initialized</code> (TIMESTAMP) - Datetime when populating that database started.</li><li><code>made_available</code> (TIMESTAMP) - Datetime when the database came online and was ready for queries.</li><li><code>processing_time</code> (STRING) - The duration between <code>initialized</code> and <code>made_available</code>, in <code>hh:mm:ss.fff</code> format.</li><li><code>questions</code> (INTEGER) - Total number of questions in this site at the time of the current refresh.</li><li><code>answers</code> (INTEGER) - Total number of answers in this site at the time of the current refresh.</li><li><code>latest_post</code> (TIMESTAMP) - The timestamp of the last non-deleted post captured in this refresh.</li><li><code>notes</code> (STRING) - This will be non-NULL when a database is in transition. Nullable.</li></ul>
+<h1>Citations</h1>
+<ul><li><a href="https://meta.stackexchange.com/questions/2677/database-schema-documentation-for-the-public-data-dump-and-sede">Database schema documentation for the public data dump and SEDE</a></li></ul>
+</body>
+</html>

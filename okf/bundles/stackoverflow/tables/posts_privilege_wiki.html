@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Posts Privilege Wiki</title>
+  <meta name="type" content="BigQuery Table">
+  <meta name="description" content="This table contains posts describing various privileges on Stack Overflow,">
+  <link rel="describes" href="https://bigquery.googleapis.com/v2/projects/bigquery-public-data/datasets/stackoverflow/tables/posts_privilege_wiki">
+  <meta name="keywords" content="stackoverflow, posts, wiki, privileges, community, documentation">
+  <meta name="last-modified" content="2026-05-28T23:28:24+00:00">
+  <style>body{font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem;color:#1a1a1a}h1{font-size:1.5rem;border-bottom:1px solid #eee;padding-bottom:.2rem}h2{font-size:1.2rem}table{border-collapse:collapse;width:100%;margin:1rem 0}th,td{border:1px solid #ddd;padding:.4rem .6rem;text-align:left}th{background:#f6f8fa}code{background:#f6f8fa;padding:.1rem .3rem;border-radius:3px;font:.9em ui-monospace,Menlo,Consolas,monospace}pre{background:#f6f8fa;padding:.8rem;overflow:auto;border-radius:6px}pre code{background:none;padding:0}a{color:#0366d6}</style>
+</head>
+<body>
+<p>This BigQuery table, <code>posts_privilege_wiki</code>, contains posts that describe various user privileges within the Stack Overflow community. These entries serve as informational guides, explaining what a privilege entails, when and how to use it, and related community guidelines. Examples include details on editing questions and answers, or the process of retagging questions. Each row represents a specific privilege explanation, detailing its purpose and usage, contributing to the self-documentation of the platform's community features.</p>
+<h1>Schema</h1>
+<ul><li><code>id</code>: Unique identifier for the post.</li><li><code>title</code>: The title of the post. For these privilege wiki entries, titles are often null, with the main content in the body.</li><li><code>body</code>: The full content of the privilege explanation, often including HTML formatting.</li><li><code>accepted_answer_id</code>: (Always null for these types of posts)</li><li><code>answer_count</code>: (Always null for these types of posts)</li><li><code>comment_count</code>: Number of comments on the post.</li><li><code>community_owned_date</code>: Date when the post became community-owned.</li><li><code>creation_date</code>: Timestamp when the post was created.</li><li><code>favorite_count</code>: (Always null for these types of posts)</li><li><code>last_activity_date</code>: Timestamp of the last activity on the post.</li><li><code>last_edit_date</code>: Timestamp of the last edit to the post.</li><li><code>last_editor_display_name</code>: Display name of the last user who edited the post.</li><li><code>last_editor_user_id</code>: User ID of the last user who edited the post.</li><li><code>owner_display_name</code>: Display name of the post's owner.</li><li><code>owner_user_id</code>: User ID of the post's owner. Often -1 for community posts.</li><li><code>parent_id</code>: (Always null for these types of posts)</li><li><code>post_type_id</code>: Type of post, typically 8 for wiki entries.</li><li><code>score</code>: The score (upvotes minus downvotes) of the post.</li><li><code>tags</code>: (Always null for these types of posts)</li><li><code>view_count</code>: (Always null for these types of posts)</li></ul>
+<h1>Common query patterns</h1>
+<pre><code>SELECT
+  id,
+  body
+FROM
+  `bigquery-public-data.stackoverflow.posts_privilege_wiki`
+WHERE
+  creation_date &gt;= '2013-01-01'
+LIMIT 100</code></pre>
+<pre><code>SELECT
+  id,
+  body,
+  creation_date
+FROM
+  `bigquery-public-data.stackoverflow.posts_privilege_wiki`
+WHERE
+  body LIKE '%edit questions and answers%'</code></pre>
+<h1>Citations</h1>
+<p>[1] <a href="https://bigquery.googleapis.com/v2/projects/bigquery-public-data/datasets/stackoverflow/tables/posts_privilege_wiki">BigQuery Public Dataset: Stack Overflow Posts Privilege Wiki</a></p>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Post History</title>
+  <meta name="type" content="BigQuery Table">
+  <meta name="description" content="Tracks the revision history of posts on Stack Overflow, including details">
+  <link rel="describes" href="https://bigquery.googleapis.com/v2/projects/bigquery-public-data/datasets/stackoverflow/tables/post_history">
+  <meta name="keywords" content="stackoverflow, post history, revisions, edits, schema, data dump">
+  <meta name="last-modified" content="2026-05-28T23:33:54+00:00">
+  <style>body{font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem;color:#1a1a1a}h1{font-size:1.5rem;border-bottom:1px solid #eee;padding-bottom:.2rem}h2{font-size:1.2rem}table{border-collapse:collapse;width:100%;margin:1rem 0}th,td{border:1px solid #ddd;padding:.4rem .6rem;text-align:left}th{background:#f6f8fa}code{background:#f6f8fa;padding:.1rem .3rem;border-radius:3px;font:.9em ui-monospace,Menlo,Consolas,monospace}pre{background:#f6f8fa;padding:.8rem;overflow:auto;border-radius:6px}pre code{background:none;padding:0}a{color:#0366d6}</style>
+</head>
+<body>
+<p>This table, part of the <a href="../datasets/stackoverflow.html">Stack Overflow dataset</a>, records every historical event related to posts, such as edits, rollbacks, and changes in post type. Each row represents a single historical event for a particular post, identified by <code>post_id</code>, with the event\'s timestamp recorded in <code>creation_date</code>. This allows for a comprehensive audit trail of how content on Stack Overflow evolves over time.</p>
+<h3>Schema</h3>
+<ul><li><code>id</code> (INTEGER) - Unique identifier for the post history entry.</li><li><code>post_history_type_id</code> (INTEGER) - An integer representing the type of history event. See the <a href="../references/post_history_type_ids.html">Post History Type IDs reference</a> for possible values.</li><li><code>post_id</code> (INTEGER) - The ID of the post to which this history event belongs. Links to <code>posts_questions</code> or <code>posts_answers</code> tables.</li><li><code>revision_guid</code> (STRING) - A GUID that groups multiple history records caused by a single action.</li><li><code>creation_date</code> (TIMESTAMP) - The timestamp when the history event occurred (e.g., <code>2009-03-05T22:28:34.823</code>).</li><li><code>user_id</code> (INTEGER) - The ID of the user who performed the action, if applicable. Links to the <code>users</code> table.</li><li><code>user_display_name</code> (STRING) - Populated if a user has been removed and is no longer referenced by <code>user_id</code>; also happens to the author of a migrated post. Nullable.</li><li><code>comment</code> (STRING) - A brief comment describing the history event. This field can also contain specific IDs based on <code>PostHistoryTypeId</code>:</li><li>If <code>PostHistoryTypeId = 10</code>, it contains the <code>CloseReasonId</code>. See the <a href="../references/close_reason_types.html">Close Reason Types reference</a>.</li><li>If <code>PostHistoryTypeId</code> is <code>33</code> or <code>34</code>, it contains the <code>PostNoticeId</code>.</li><li><code>text</code> (STRING) - A raw version of the new value for a given revision. This field can also contain specific JSON encoded strings based on <code>PostHistoryTypeId</code>:</li><li>If <code>PostHistoryTypeId</code> is <code>10, 11, 12, 13, 14, 15, 19, 20, 35</code>, it contains a JSON encoded string with all users who have voted for that <code>PostHistoryTypeId</code>.</li><li>If it is a duplicate close vote, the JSON string contains an array of original questions as <code>OriginalQuestionIds</code>.</li><li>If <code>PostHistoryTypeId = 17</code>, it contains migration details (<code>from &lt;url&gt;</code> or <code>to &lt;url&gt;</code>).</li><li><code>content_license</code> (STRING) - Indicates the Creative Commons license under which the content is licensed.</li></ul>
+<h3>Common query patterns</h3>
+<pre><code>SELECT
+  creation_date,
+  post_history_type_id,
+  user_id,
+  comment,
+  text
+FROM
+  `bigquery-public-data.stackoverflow.post_history`
+WHERE
+  post_id = 456789 -- Example post ID
+ORDER BY
+  creation_date DESC
+LIMIT 10;</code></pre>
+<pre><code>SELECT
+  post_history_type_id,
+  COUNT(*) AS event_count
+FROM
+  `bigquery-public-data.stackoverflow.post_history`
+GROUP BY
+  post_history_type_id
+ORDER BY
+  event_count DESC;</code></pre>
+<pre><code>SELECT
+  t2.display_name,
+  COUNT(t1.id) AS edit_count
+FROM
+  `bigquery-public-data.stackoverflow.post_history` AS t1
+INNER JOIN
+  `bigquery-public-data.stackoverflow.users` AS t2
+ON
+  t1.user_id = t2.id
+WHERE
+  t1.post_history_type_id = 2 -- Assuming \'2\' means \'Post Edited\'
+GROUP BY
+  t2.display_name
+ORDER BY
+  edit_count DESC
+LIMIT 5;</code></pre>
+<h3>Citations</h3>
+<p>[1] <a href="https://bigquery.googleapis.com/v2/projects/bigquery-public-data/datasets/stackoverflow/tables/post_history">BigQuery Public Dataset: Stack Overflow Post History</a> [2] <a href="https://meta.stackexchange.com/questions/2677/database-schema-documentation-for-the-public-data-dump-and-sede">Database schema documentation for the public data dump and SEDE</a></p>
+</body>
+</html>

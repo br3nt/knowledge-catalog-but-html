@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Posts Answers</title>
+  <meta name="type" content="BigQuery Table">
+  <meta name="description" content="Contains information about answers to questions posted on Stack Overflow,">
+  <link rel="describes" href="https://bigquery.googleapis.com/v2/projects/bigquery-public-data/datasets/stackoverflow/tables/posts_answers">
+  <meta name="keywords" content="stackoverflow, posts, answers, community, programming, schema, data dump">
+  <meta name="last-modified" content="2026-05-28T23:32:11+00:00">
+  <style>body{font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem;color:#1a1a1a}h1{font-size:1.5rem;border-bottom:1px solid #eee;padding-bottom:.2rem}h2{font-size:1.2rem}table{border-collapse:collapse;width:100%;margin:1rem 0}th,td{border:1px solid #ddd;padding:.4rem .6rem;text-align:left}th{background:#f6f8fa}code{background:#f6f8fa;padding:.1rem .3rem;border-radius:3px;font:.9em ui-monospace,Menlo,Consolas,monospace}pre{background:#f6f8fa;padding:.8rem;overflow:auto;border-radius:6px}pre code{background:none;padding:0}a{color:#0366d6}</style>
+</head>
+<body>
+<p>The <code>posts_answers</code> table in the <a href="../datasets/stackoverflow.html">stackoverflow</a> dataset contains all posts identified as answers to questions on the Stack Overflow platform. Each row in this table represents a single answer, providing details such as the answer\'s body, its score, creation date, and the ID of the parent question it answers. This table can be joined with other tables like <a href="posts_questions.html">posts_questions</a> on <code>parent_id</code> to link answers to their respective questions. It\'s a valuable resource for analyzing answer quality, user contributions, and engagement patterns within the Stack Overflow community.</p>
+<h1>Schema</h1>
+<ul><li><code>id</code> (INTEGER) - Unique identifier for the answer.</li><li><code>title</code> (STRING) - The title of the post. This is typically NULL for answers.</li><li><code>body</code> (STRING) - The body of the post, as rendered HTML, not Markdown.</li><li><code>accepted_answer_id</code> (INTEGER) - The ID of the answer that was accepted for a question. This field is only applicable to questions, so it is typically NULL for answers.</li><li><code>answer_count</code> (INTEGER) - The number of answers. This field is only applicable to questions, so it is typically NULL for answers.</li><li><code>closed_date</code> (TIMESTAMP) - The date and time the post was closed; present only if the post is closed. This is typically NULL for answers.</li><li><code>comment_count</code> (INTEGER) - The number of comments.</li><li><code>community_owned_date</code> (TIMESTAMP) - The date and time the post became community wiki\'d.</li><li><code>creation_date</code> (TIMESTAMP) - The date and time the answer was created.</li><li><code>favorite_count</code> (INTEGER) - The number of times the post has been favorited. Nullable. This is typically NULL for answers.</li><li><code>last_activity_date</code> (TIMESTAMP) - The datetime of the post\'s most recent activity.</li><li><code>last_edit_date</code> (TIMESTAMP) - The date and time of the most recent edit to the answer.</li><li><code>last_editor_display_name</code> (STRING) - The display name of the last editor. Nullable.</li><li><code>last_editor_user_id</code> (INTEGER) - The ID of the last editor user. Nullable.</li><li><code>owner_display_name</code> (STRING) - The display name of the answer\'s owner. Nullable.</li><li><code>owner_user_id</code> (INTEGER) - The ID of the answer\'s owner. Present only if user has not been deleted.</li><li><code>parent_id</code> (INTEGER) - The ID of the question this answer belongs to. Present only if <code>PostTypeId = 2</code>.</li><li><code>post_type_id</code> (INTEGER) - The type of post. For answers, this is <code>2</code>. See the <a href="../references/post_type_ids.html">Post Type IDs reference</a> for possible values.</li><li><code>score</code> (INTEGER) - The score of the answer; generally non-zero for Questions, Answers, and Moderator Nominations.</li><li><code>tags</code> (STRING) - Tags associated with the post. This is typically NULL for answers, as tags are associated with the parent question.</li><li><code>view_count</code> (INTEGER) - The number of times the post was viewed. This field is only applicable to questions, so it is typically NULL for answers.</li><li><code>content_license</code> (STRING) - Indicates the Creative Commons license under which the content is licensed.</li></ul>
+<h1>Common query patterns</h1>
+<ol><li>Get the 10 most highly-scored answers in a specific date range:</li></ol>
+<pre><code>SELECT
+  id,
+  score,
+  creation_date,
+  body
+FROM
+  `bigquery-public-data.stackoverflow.posts_answers`
+WHERE
+  creation_date BETWEEN \'2023-01-01\' AND \'2023-01-31\'
+ORDER BY
+  score DESC
+LIMIT 10</code></pre>
+<ol><li>Find the total number of answers by a specific user:</li></ol>
+<pre><code>SELECT
+  owner_user_id,
+  COUNT(id) AS total_answers
+FROM
+  `bigquery-public-data.stackoverflow.posts_answers`
+WHERE
+  owner_user_id = 12345 -- Replace with a valid user ID
+GROUP BY
+  owner_user_id</code></pre>
+<ol><li>Join answers with their corresponding questions:</li></ol>
+<pre><code>SELECT
+  q.title AS question_title,
+  a.body AS answer_body,
+  a.score AS answer_score
+FROM
+  `bigquery-public-data.stackoverflow.posts_answers` AS a
+JOIN
+  `bigquery-public-data.stackoverflow.posts_questions` AS q
+ON
+  a.parent_id = q.id
+WHERE
+  q.id = 5000 -- Example question ID</code></pre>
+<h1>Citations</h1>
+<p>[1] <a href="https://bigquery.googleapis.com/v2/projects/bigquery-public-data/datasets/stackoverflow/tables/posts_answers">Stack Overflow Posts Answers Table</a> [2] <a href="https://data.stackexchange.com/">Stack Overflow Public Data Explorer</a> [3] <a href="https://meta.stackexchange.com/questions/2677/database-schema-documentation-for-the-public-data-dump-and-sede">Database schema documentation for the public data dump and SEDE</a></p>
+</body>
+</html>

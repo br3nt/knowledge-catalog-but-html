@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cryptocurrency Bitcoin</title>
+  <meta name="type" content="BigQuery Dataset">
+  <meta name="description" content="This BigQuery public dataset contains a complete history of the Bitcoin">
+  <link rel="describes" href="https://bigquery.googleapis.com/v2/projects/bigquery-public-data/datasets/crypto_bitcoin">
+  <meta name="keywords" content="cryptocurrency, bitcoin, blockchain, public data, gcp, data-analytics">
+  <meta name="last-modified" content="2026-05-28T22:44:47+00:00">
+  <style>body{font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem;color:#1a1a1a}h1{font-size:1.5rem;border-bottom:1px solid #eee;padding-bottom:.2rem}h2{font-size:1.2rem}table{border-collapse:collapse;width:100%;margin:1rem 0}th,td{border:1px solid #ddd;padding:.4rem .6rem;text-align:left}th{background:#f6f8fa}code{background:#f6f8fa;padding:.1rem .3rem;border-radius:3px;font:.9em ui-monospace,Menlo,Consolas,monospace}pre{background:#f6f8fa;padding:.8rem;overflow:auto;border-radius:6px}pre code{background:none;padding:0}a{color:#0366d6}</style>
+</head>
+<body>
+<p>The <code>crypto_bitcoin</code> dataset provides a comprehensive and up-to-date record of the entire Bitcoin blockchain. It includes detailed information about <a href="../tables/blocks.html">blocks</a>, <a href="../tables/transactions.html">transactions</a>, transaction <a href="../tables/inputs.html">inputs</a>, and <a href="../tables/outputs.html">outputs</a>. This dataset is part of the BigQuery Public Datasets program, making it freely accessible for analysis and research into Bitcoin's operations, economics, and historical trends. Researchers, developers, and enthusiasts can use this data to understand transaction patterns, network activity, and the overall state of the Bitcoin network.</p>
+<h1>Schema</h1>
+<p>This dataset contains the following tables, providing a complete history of the Bitcoin blockchain:</p>
+<ul><li><a href="../tables/blocks.html">blocks</a></li><li><a href="../tables/inputs.html">inputs</a></li><li><a href="../tables/outputs.html">outputs</a></li><li><a href="../tables/transactions.html">transactions</a></li></ul>
+<h1>Common query patterns</h1>
+<pre><code>-- Count the total number of blocks in the Bitcoin blockchain
+SELECT
+    COUNT(*)
+FROM
+    `bigquery-public-data.crypto_bitcoin.blocks`;</code></pre>
+<pre><code>-- Get the total number of transactions over time
+SELECT
+    DATE(block_timestamp) AS transaction_date,
+    COUNT(transaction_id) AS total_transactions
+FROM
+    `bigquery-public-data.crypto_bitcoin.transactions`
+GROUP BY
+    transaction_date
+ORDER BY
+    transaction_date DESC
+LIMIT 100;</code></pre>
+<h1>Citations</h1>
+<p>[1] <a href="https://bigquery.googleapis.com/v2/projects/bigquery-public-data/datasets/crypto_bitcoin">BigQuery Public Dataset: crypto_bitcoin</a> [2] <a href="https://cloud.google.com/blog/products/gcp/bitcoin-in-bigquery-blockchain-analytics-on-public-data">Bitcoin in BigQuery: blockchain analytics on public data</a></p>
+</body>
+</html>
