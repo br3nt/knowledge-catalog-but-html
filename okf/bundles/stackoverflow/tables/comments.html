@@ -9,12 +9,23 @@
   <link rel="describes" href="https://bigquery.googleapis.com/v2/projects/bigquery-public-data/datasets/stackoverflow/tables/comments">
   <meta name="keywords" content="stackoverflow, comments, community, user-generated content, schema, data dump">
   <meta name="last-modified" content="2026-05-28T23:32:34+00:00">
+  <link rel="up" href="sitemap.html">
   <style>body{font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem;color:#1a1a1a}h1{font-size:1.5rem;border-bottom:1px solid #eee;padding-bottom:.2rem}h2{font-size:1.2rem}table{border-collapse:collapse;width:100%;margin:1rem 0}th,td{border:1px solid #ddd;padding:.4rem .6rem;text-align:left}th{background:#f6f8fa}code{background:#f6f8fa;padding:.1rem .3rem;border-radius:3px;font:.9em ui-monospace,Menlo,Consolas,monospace}pre{background:#f6f8fa;padding:.8rem;overflow:auto;border-radius:6px}pre code{background:none;padding:0}a{color:#0366d6}</style>
 </head>
 <body>
+<nav class="breadcrumb"><a href="sitemap.html">Up to sitemap</a></nav>
 <p>The <code>comments</code> table in the <a href="../datasets/stackoverflow.html">Stack Overflow dataset</a> captures all user-generated comments on various posts across the platform. Each row in this table represents a unique comment, providing details such as the comment\'s text, its creation timestamp, and a score reflecting its community reception. Comments are linked to the specific <a href="posts_questions.html">posts</a> (questions or answers) they belong to via <code>post_id</code> and to the <a href="users.html">users</a> who authored them via <code>user_id</code>. This table is crucial for analyzing user engagement, content quality feedback, and conversational threads on the platform.</p>
 <h1>Schema</h1>
-<ul><li><code>id</code> (INTEGER) - Unique identifier for the comment.</li><li><code>post_id</code> (INTEGER) - The ID of the post (question or answer) to which the comment belongs.</li><li><code>score</code> (INTEGER) - The score of the comment, reflecting upvotes and downvotes.</li><li><code>text</code> (STRING) - The content of the comment (Comment body).</li><li><code>creation_date</code> (TIMESTAMP) - The date and time the comment was posted.</li><li><code>user_display_name</code> (STRING) - The display name of the user who made the comment. Nullable.</li><li><code>user_id</code> (INTEGER) - The ID of the user who made the comment. Optional, absent if user has been deleted.</li><li><code>content_license</code> (STRING) - Indicates the Creative Commons license under which the content is licensed.</li></ul>
+<ul>
+  <li><code>id</code> (INTEGER) - Unique identifier for the comment.</li>
+  <li><code>post_id</code> (INTEGER) - The ID of the post (question or answer) to which the comment belongs.</li>
+  <li><code>score</code> (INTEGER) - The score of the comment, reflecting upvotes and downvotes.</li>
+  <li><code>text</code> (STRING) - The content of the comment (Comment body).</li>
+  <li><code>creation_date</code> (TIMESTAMP) - The date and time the comment was posted.</li>
+  <li><code>user_display_name</code> (STRING) - The display name of the user who made the comment. Nullable.</li>
+  <li><code>user_id</code> (INTEGER) - The ID of the user who made the comment. Optional, absent if user has been deleted.</li>
+  <li><code>content_license</code> (STRING) - Indicates the Creative Commons license under which the content is licensed.</li>
+</ul>
 <h1>Common query patterns</h1>
 <pre><code>-- Retrieve the 10 most recent comments
 SELECT
@@ -53,6 +64,9 @@ WHERE
 ORDER BY
   score DESC;</code></pre>
 <h1>Citations</h1>
-<p>[1] <a href="https://bigquery.googleapis.com/v2/projects/bigquery-public-data/datasets/stackoverflow/tables/comments">BigQuery Public Dataset: Stack Overflow Comments</a> [2] <a href="https://meta.stackexchange.com/questions/2677/database-schema-documentation-for-the-public-data-dump-and-sede">Database schema documentation for the public data dump and SEDE</a></p>
+<ol>
+  <li><cite><a href="https://bigquery.googleapis.com/v2/projects/bigquery-public-data/datasets/stackoverflow/tables/comments">BigQuery Public Dataset: Stack Overflow Comments</a></cite></li>
+  <li><cite><a href="https://meta.stackexchange.com/questions/2677/database-schema-documentation-for-the-public-data-dump-and-sede">Database schema documentation for the public data dump and SEDE</a></cite></li>
+</ol>
 </body>
 </html>

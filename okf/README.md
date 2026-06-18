@@ -34,7 +34,7 @@ and most are *more* true:
   and the content. A person opens the file in the browser they already have; an
   LLM ingests the markup verbatim.
 - **Version-controllable out of the box.** HTML is text. It lives in git, with
-  pull requests, line-by-line diffs, blame, and review — exactly like markdown.
+  pull requests, text diffs, blame, and review — the same workflow as markdown.
 - **Portable and lock-in free.** A bundle is a directory. Ship it as a tarball,
   host it in any repo, mount it from any filesystem, serve it from any static
   server. No proprietary API stands between you and your knowledge.

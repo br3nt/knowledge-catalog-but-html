@@ -9,21 +9,55 @@
   <link rel="describes" href="https://bigquery.googleapis.com/v2/projects/bigquery-public-data/datasets/stackoverflow/tables/posts_questions">
   <meta name="keywords" content="Stack Overflow, questions, posts, programming, community, schema, data dump">
   <meta name="last-modified" content="2026-05-28T23:31:54+00:00">
+  <link rel="up" href="sitemap.html">
   <style>body{font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem;color:#1a1a1a}h1{font-size:1.5rem;border-bottom:1px solid #eee;padding-bottom:.2rem}h2{font-size:1.2rem}table{border-collapse:collapse;width:100%;margin:1rem 0}th,td{border:1px solid #ddd;padding:.4rem .6rem;text-align:left}th{background:#f6f8fa}code{background:#f6f8fa;padding:.1rem .3rem;border-radius:3px;font:.9em ui-monospace,Menlo,Consolas,monospace}pre{background:#f6f8fa;padding:.8rem;overflow:auto;border-radius:6px}pre code{background:none;padding:0}a{color:#0366d6}</style>
 </head>
 <body>
+<nav class="breadcrumb"><a href="sitemap.html">Up to sitemap</a></nav>
 <p>This table, part of the public <a href="../datasets/stackoverflow.html">Stack Overflow dataset</a>, contains comprehensive data for every question asked on the Stack Overflow platform. Each row represents a unique question post, including its content, metadata such as creation and last activity dates, view counts, and score. It serves as a primary resource for analyzing user activity, popular topics, and the overall dynamics of the Q&amp;A community. The table can be joined with other tables like <a href="posts_answers.html">posts_answers</a> to link questions to their corresponding answers, or with <a href="users.html">users</a> to retrieve information about the question\'s author.</p>
 <h1>Schema</h1>
 <p>The schema contains fields related to the question\'s content, status, and associated user data. Key fields include <code>id</code> for unique identification, <code>title</code> and <code>body</code> for the question\'s content, <code>creation_date</code> for when the question was posted, and <code>tags</code> for categorizing the question.</p>
-<ul><li><code>id</code> (INTEGER) - Unique identifier for the post.</li><li><code>title</code> (STRING) - The title of the question (for <code>PostTypeId = 1</code>).</li><li><code>body</code> (STRING) - The body of the post, as rendered HTML, not Markdown.</li><li><code>accepted_answer_id</code> (INTEGER) - The ID of the accepted answer; present only if <code>PostTypeId = 1</code>.</li><li><code>answer_count</code> (INTEGER) - The number of undeleted answers; present only if <code>PostTypeId = 1</code>.</li><li><code>closed_date</code> (TIMESTAMP) - The date and time the post was closed; present only if the post is closed.</li><li><code>comment_count</code> (INTEGER) - The number of comments.</li><li><code>community_owned_date</code> (TIMESTAMP) - The date and time the post became community wiki\'d.</li><li><code>creation_date</code> (TIMESTAMP) - The date and time the post was created.</li><li><code>favorite_count</code> (INTEGER) - The number of times the post has been favorited. Nullable.</li><li><code>last_activity_date</code> (TIMESTAMP) - The datetime of the post\'s most recent activity.</li><li><code>last_edit_date</code> (TIMESTAMP) - The date and time of the most recent edit to the post.</li><li><code>last_editor_display_name</code> (STRING) - The display name of the last editor. Nullable.</li><li><code>last_editor_user_id</code> (INTEGER) - The ID of the last editor user. Nullable.</li><li><code>owner_display_name</code> (STRING) - The display name of the post owner. Nullable.</li><li><code>owner_user_id</code> (INTEGER) - The ID of the post owner. Present only if user has not been deleted; always -1 for tag wiki entries.</li><li><code>parent_id</code> (STRING) - Parent ID. For questions (<code>PostTypeId = 1</code>), this field is typically NULL. It is mainly used for answers (<code>PostTypeId = 2</code>) to link to their parent question.</li><li><code>post_type_id</code> (INTEGER) - The type of the post. For questions, this is <code>1</code>. See the <a href="../references/post_type_ids.html">Post Type IDs reference</a> for possible values.</li><li><code>score</code> (INTEGER) - The score of the post; generally non-zero for Questions, Answers, and Moderator Nominations.</li><li><code>tags</code> (STRING) - The tags associated with the question (for <code>PostTypeId = 1</code>).</li><li><code>view_count</code> (INTEGER) - The number of times the post has been viewed. Nullable.</li><li><code>content_license</code> (STRING) - Indicates the Creative Commons license under which the content is licensed.</li></ul>
+<ul>
+  <li><code>id</code> (INTEGER) - Unique identifier for the post.</li>
+  <li><code>title</code> (STRING) - The title of the question (for <code>PostTypeId = 1</code>).</li>
+  <li><code>body</code> (STRING) - The body of the post, as rendered HTML, not Markdown.</li>
+  <li><code>accepted_answer_id</code> (INTEGER) - The ID of the accepted answer; present only if <code>PostTypeId = 1</code>.</li>
+  <li><code>answer_count</code> (INTEGER) - The number of undeleted answers; present only if <code>PostTypeId = 1</code>.</li>
+  <li><code>closed_date</code> (TIMESTAMP) - The date and time the post was closed; present only if the post is closed.</li>
+  <li><code>comment_count</code> (INTEGER) - The number of comments.</li>
+  <li><code>community_owned_date</code> (TIMESTAMP) - The date and time the post became community wiki\'d.</li>
+  <li><code>creation_date</code> (TIMESTAMP) - The date and time the post was created.</li>
+  <li><code>favorite_count</code> (INTEGER) - The number of times the post has been favorited. Nullable.</li>
+  <li><code>last_activity_date</code> (TIMESTAMP) - The datetime of the post\'s most recent activity.</li>
+  <li><code>last_edit_date</code> (TIMESTAMP) - The date and time of the most recent edit to the post.</li>
+  <li><code>last_editor_display_name</code> (STRING) - The display name of the last editor. Nullable.</li>
+  <li><code>last_editor_user_id</code> (INTEGER) - The ID of the last editor user. Nullable.</li>
+  <li><code>owner_display_name</code> (STRING) - The display name of the post owner. Nullable.</li>
+  <li><code>owner_user_id</code> (INTEGER) - The ID of the post owner. Present only if user has not been deleted; always -1 for tag wiki entries.</li>
+  <li><code>parent_id</code> (STRING) - Parent ID. For questions (<code>PostTypeId = 1</code>), this field is typically NULL. It is mainly used for answers (<code>PostTypeId = 2</code>) to link to their parent question.</li>
+  <li><code>post_type_id</code> (INTEGER) - The type of the post. For questions, this is <code>1</code>. See the <a href="../references/post_type_ids.html">Post Type IDs reference</a> for possible values.</li>
+  <li><code>score</code> (INTEGER) - The score of the post; generally non-zero for Questions, Answers, and Moderator Nominations.</li>
+  <li><code>tags</code> (STRING) - The tags associated with the question (for <code>PostTypeId = 1</code>).</li>
+  <li><code>view_count</code> (INTEGER) - The number of times the post has been viewed. Nullable.</li>
+  <li><code>content_license</code> (STRING) - Indicates the Creative Commons license under which the content is licensed.</li>
+</ul>
 <h1>Common query patterns</h1>
-<ol><li><strong>Find the most viewed questions in a specific tag:</strong></li></ol>
+<ol>
+  <li><strong>Find the most viewed questions in a specific tag:</strong></li>
+</ol>
 <p>``<code>sql SELECT title, view_count FROM </code>bigquery-public-data.stackoverflow.posts_questions<code> WHERE tags LIKE \'%&lt;your-tag&gt;%' ORDER BY view_count DESC LIMIT 10 </code>``</p>
-<ol><li><strong>Count questions posted per year:</strong></li></ol>
+<ol>
+  <li><strong>Count questions posted per year:</strong></li>
+</ol>
 <p>``<code>sql SELECT EXTRACT(YEAR FROM creation_date) AS year, COUNT(id) AS question_count FROM </code>bigquery-public-data.stackoverflow.posts_questions<code> GROUP BY year ORDER BY year DESC </code>``</p>
-<ol><li><strong>Get questions with accepted answers and their answer count:</strong></li></ol>
+<ol>
+  <li><strong>Get questions with accepted answers and their answer count:</strong></li>
+</ol>
 <p>``<code>sql SELECT id, title, accepted_answer_id, answer_count FROM </code>bigquery-public-data.stackoverflow.posts_questions<code> WHERE accepted_answer_id IS NOT NULL ORDER BY answer_count DESC LIMIT 5 </code>``</p>
 <h1>Citations</h1>
-<p>[1] <a href="https://bigquery.googleapis.com/v2/projects/bigquery-public-data/datasets/stackoverflow/tables/posts_questions">posts_questions</a> [2] <a href="https://meta.stackexchange.com/questions/2677/database-schema-documentation-for-the-public-data-dump-and-sede">Database schema documentation for the public data dump and SEDE</a></p>
+<ol>
+  <li><cite><a href="https://bigquery.googleapis.com/v2/projects/bigquery-public-data/datasets/stackoverflow/tables/posts_questions">posts_questions</a></cite></li>
+  <li><cite><a href="https://meta.stackexchange.com/questions/2677/database-schema-documentation-for-the-public-data-dump-and-sede">Database schema documentation for the public data dump and SEDE</a></cite></li>
+</ol>
 </body>
 </html>

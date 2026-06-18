@@ -9,12 +9,35 @@
   <link rel="describes" href="https://bigquery.googleapis.com/v2/projects/bigquery-public-data/datasets/stackoverflow/tables/posts_tag_wiki">
   <meta name="keywords" content="stackoverflow, tag, wiki, posts, bigquery">
   <meta name="last-modified" content="2026-05-28T23:29:03+00:00">
+  <link rel="up" href="sitemap.html">
   <style>body{font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem;color:#1a1a1a}h1{font-size:1.5rem;border-bottom:1px solid #eee;padding-bottom:.2rem}h2{font-size:1.2rem}table{border-collapse:collapse;width:100%;margin:1rem 0}th,td{border:1px solid #ddd;padding:.4rem .6rem;text-align:left}th{background:#f6f8fa}code{background:#f6f8fa;padding:.1rem .3rem;border-radius:3px;font:.9em ui-monospace,Menlo,Consolas,monospace}pre{background:#f6f8fa;padding:.8rem;overflow:auto;border-radius:6px}pre code{background:none;padding:0}a{color:#0366d6}</style>
 </head>
 <body>
+<nav class="breadcrumb"><a href="sitemap.html">Up to sitemap</a></nav>
 <p>The <code>posts_tag_wiki</code> table in the BigQuery Stack Overflow dataset stores detailed wiki descriptions for various <a href="tags.html">tags</a> used on the platform. Each row represents a wiki entry associated with a specific tag, providing comprehensive information about its purpose, usage, and related concepts. This table is useful for understanding the context and definition of tags, which helps in categorizing questions and answers accurately. The <code>body</code> field contains the rich text content of the wiki. This table is a valuable resource for anyone analyzing the structure and content organization of <a href="../datasets/stackoverflow.html">Stack Overflow</a>. The grain of this table is one row per tag wiki entry.</p>
 <h1>Schema</h1>
-<ul><li><code>id</code>: INTEGER, Unique identifier for the tag wiki post.</li><li><code>title</code>: STRING, Title of the tag wiki (often null for actual tag wiki posts).</li><li><code>body</code>: STRING, The main content of the tag wiki, containing detailed description.</li><li><code>accepted_answer_id</code>: STRING, ID of the accepted answer, if applicable.</li><li><code>answer_count</code>: STRING, Number of answers.</li><li><code>comment_count</code>: INTEGER, Number of comments on the post.</li><li><code>community_owned_date</code>: TIMESTAMP, Date when the post became community-owned.</li><li><code>creation_date</code>: TIMESTAMP, Date and time the post was created.</li><li><code>favorite_count</code>: STRING, Number of times the post has been favorited.</li><li><code>last_activity_date</code>: TIMESTAMP, Date and time of the last activity on the post.</li><li><code>last_edit_date</code>: TIMESTAMP, Date and time of the last edit to the post.</li><li><code>last_editor_display_name</code>: STRING, Display name of the last editor.</li><li><code>last_editor_user_id</code>: INTEGER, User ID of the last editor.</li><li><code>owner_display_name</code>: STRING, Display name of the post owner.</li><li><code>owner_user_id</code>: INTEGER, User ID of the post owner.</li><li><code>parent_id</code>: STRING, ID of the parent post, if applicable.</li><li><code>post_type_id</code>: INTEGER, Identifier for the type of post (e.g., 5 for Tag Wiki).</li><li><code>score</code>: INTEGER, The score of the post.</li><li><code>tags</code>: STRING, Tags associated with the post (usually null for tag wiki posts, as the wiki <em>is</em> for a tag).</li><li><code>view_count</code>: STRING, Number of views the post has received.</li></ul>
+<ul>
+  <li><code>id</code>: INTEGER, Unique identifier for the tag wiki post.</li>
+  <li><code>title</code>: STRING, Title of the tag wiki (often null for actual tag wiki posts).</li>
+  <li><code>body</code>: STRING, The main content of the tag wiki, containing detailed description.</li>
+  <li><code>accepted_answer_id</code>: STRING, ID of the accepted answer, if applicable.</li>
+  <li><code>answer_count</code>: STRING, Number of answers.</li>
+  <li><code>comment_count</code>: INTEGER, Number of comments on the post.</li>
+  <li><code>community_owned_date</code>: TIMESTAMP, Date when the post became community-owned.</li>
+  <li><code>creation_date</code>: TIMESTAMP, Date and time the post was created.</li>
+  <li><code>favorite_count</code>: STRING, Number of times the post has been favorited.</li>
+  <li><code>last_activity_date</code>: TIMESTAMP, Date and time of the last activity on the post.</li>
+  <li><code>last_edit_date</code>: TIMESTAMP, Date and time of the last edit to the post.</li>
+  <li><code>last_editor_display_name</code>: STRING, Display name of the last editor.</li>
+  <li><code>last_editor_user_id</code>: INTEGER, User ID of the last editor.</li>
+  <li><code>owner_display_name</code>: STRING, Display name of the post owner.</li>
+  <li><code>owner_user_id</code>: INTEGER, User ID of the post owner.</li>
+  <li><code>parent_id</code>: STRING, ID of the parent post, if applicable.</li>
+  <li><code>post_type_id</code>: INTEGER, Identifier for the type of post (e.g., 5 for Tag Wiki).</li>
+  <li><code>score</code>: INTEGER, The score of the post.</li>
+  <li><code>tags</code>: STRING, Tags associated with the post (usually null for tag wiki posts, as the wiki <em>is</em> for a tag).</li>
+  <li><code>view_count</code>: STRING, Number of views the post has received.</li>
+</ul>
 <h1>Common query patterns</h1>
 <p>To retrieve the body of a specific tag wiki:</p>
 <pre><code>SELECT
@@ -44,6 +67,8 @@
   ORDER BY
     creation_year DESC</code></pre>
 <h1>Citations</h1>
-<p>[1] <a href="https://bigquery.googleapis.com/v2/projects/bigquery-public-data/datasets/stackoverflow/tables/posts_tag_wiki">BigQuery Public Dataset: Stack Overflow Posts Tag Wiki</a></p>
+<ol>
+  <li><cite><a href="https://bigquery.googleapis.com/v2/projects/bigquery-public-data/datasets/stackoverflow/tables/posts_tag_wiki">BigQuery Public Dataset: Stack Overflow Posts Tag Wiki</a></cite></li>
+</ol>
 </body>
 </html>

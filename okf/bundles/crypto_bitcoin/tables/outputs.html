@@ -9,12 +9,26 @@
   <link rel="describes" href="https://bigquery.googleapis.com/v2/projects/bigquery-public-data/datasets/crypto_bitcoin/tables/outputs">
   <meta name="keywords" content="bitcoin, blockchain, transactions, outputs, etl">
   <meta name="last-modified" content="2026-05-28T22:44:32+00:00">
+  <link rel="up" href="sitemap.html">
   <style>body{font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem;color:#1a1a1a}h1{font-size:1.5rem;border-bottom:1px solid #eee;padding-bottom:.2rem}h2{font-size:1.2rem}table{border-collapse:collapse;width:100%;margin:1rem 0}th,td{border:1px solid #ddd;padding:.4rem .6rem;text-align:left}th{background:#f6f8fa}code{background:#f6f8fa;padding:.1rem .3rem;border-radius:3px;font:.9em ui-monospace,Menlo,Consolas,monospace}pre{background:#f6f8fa;padding:.8rem;overflow:auto;border-radius:6px}pre code{background:none;padding:0}a{color:#0366d6}</style>
 </head>
 <body>
+<nav class="breadcrumb"><a href="sitemap.html">Up to sitemap</a></nav>
 <p>The <code>outputs</code> table contains records of all transaction outputs within the Bitcoin blockchain. Each row in this table represents a single output from a Bitcoin transaction, detailing the amount transferred, the destination addresses, and other script-related information. This table is crucial for understanding the flow of Bitcoin and analyzing transaction patterns, especially when linked with the <code>[transactions](transactions.md)</code> and <code>[inputs](inputs.md)</code> tables.</p>
 <h1>Schema</h1>
-<ul><li><code>transaction_hash</code>: The hash of the transaction this output belongs to.</li><li><code>block_hash</code>: The hash of the block containing this transaction.</li><li><code>block_number</code>: The number of the block containing this transaction.</li><li><code>block_timestamp</code>: The timestamp of the block containing this transaction.</li><li><code>index</code>: The zero-based index of this output within its transaction.</li><li><code>script_asm</code>: The script in assembly format.</li><li><code>script_hex</code>: The script in hexadecimal format.</li><li><code>required_signatures</code>: The number of signatures required to spend this output.</li><li><code>type</code>: The type of the output script.</li><li><code>addresses</code>: (REPEATED) Array of destination addresses for this output.</li><li><code>value</code>: The value of the output in satoshis.</li></ul>
+<ul>
+  <li><code>transaction_hash</code>: The hash of the transaction this output belongs to.</li>
+  <li><code>block_hash</code>: The hash of the block containing this transaction.</li>
+  <li><code>block_number</code>: The number of the block containing this transaction.</li>
+  <li><code>block_timestamp</code>: The timestamp of the block containing this transaction.</li>
+  <li><code>index</code>: The zero-based index of this output within its transaction.</li>
+  <li><code>script_asm</code>: The script in assembly format.</li>
+  <li><code>script_hex</code>: The script in hexadecimal format.</li>
+  <li><code>required_signatures</code>: The number of signatures required to spend this output.</li>
+  <li><code>type</code>: The type of the output script.</li>
+  <li><code>addresses</code>: (REPEATED) Array of destination addresses for this output.</li>
+  <li><code>value</code>: The value of the output in satoshis.</li>
+</ul>
 <h1>Common query patterns</h1>
 <pre><code>SELECT
   t.*
@@ -40,6 +54,9 @@ GROUP BY
 ORDER BY
   output_count DESC</code></pre>
 <h1>Citations</h1>
-<p>[1] <a href="https://bigquery.googleapis.com/v2/projects/bigquery-public-data/datasets/crypto_bitcoin/tables/outputs">Outputs Table</a> [2] <a href="https://github.com/blockchain-etl/bitcoin-etl">Bitcoin ETL on GitHub</a></p>
+<ol>
+  <li><cite><a href="https://bigquery.googleapis.com/v2/projects/bigquery-public-data/datasets/crypto_bitcoin/tables/outputs">Outputs Table</a></cite></li>
+  <li><cite><a href="https://github.com/blockchain-etl/bitcoin-etl">Bitcoin ETL on GitHub</a></cite></li>
+</ol>
 </body>
 </html>

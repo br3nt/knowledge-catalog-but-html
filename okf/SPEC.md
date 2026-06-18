@@ -217,17 +217,19 @@ There are no required body sections. The following section headings have
     <thead><tr><th>Column</th><th>Type</th><th>Description</th></tr></thead>
     <tbody>
       <tr><td><code>order_id</code></td><td>STRING</td><td>Globally unique order identifier.</td></tr>
-      <tr><td><code>customer_id</code></td><td>STRING</td><td>Foreign key into <a href="/tables/customers.html">customers</a>.</td></tr>
+      <tr><td><code>customer_id</code></td><td>STRING</td><td>Foreign key into <a href="./customers.html">customers</a>.</td></tr>
       <tr><td><code>total_usd</code></td><td>NUMERIC</td><td>Order total in US dollars.</td></tr>
       <tr><td><code>placed_at</code></td><td>TIMESTAMP</td><td>When the customer submitted the order.</td></tr>
     </tbody>
   </table>
 
   <h1>Joins</h1>
-  <p>Joined with <a href="/tables/customers.html">customers</a> on <code>customer_id</code>.</p>
+  <p>Joined with <a href="./customers.html">customers</a> on <code>customer_id</code>.</p>
 
   <h1>Citations</h1>
-  <p>[1] <a href="https://console.cloud.google.com/bigquery?p=acme&d=sales&t=orders">BigQuery table schema</a></p>
+  <ol>
+    <li><cite><a href="https://console.cloud.google.com/bigquery?p=acme&d=sales&t=orders">BigQuery table schema</a></cite></li>
+  </ol>
 </body>
 </html>
 ```
@@ -248,7 +250,7 @@ There are no required body sections. The following section headings have
 <body>
   <h1>Trigger</h1>
   <p>A freshness alert fires when <code>orders</code> lags more than 30 minutes
-     behind its expected SLA. See the <a href="/tables/orders.html">orders table</a>.</p>
+     behind its expected SLA. See the <a href="../tables/orders.html">orders table</a>.</p>
 
   <h1>Steps</h1>
   <ol>
@@ -266,19 +268,7 @@ There are no required body sections. The following section headings have
 Concepts MAY link to other concepts using standard HTML `<a href>`
 elements. Two forms are supported.
 
-### 5.1 Absolute (bundle-relative) links
-
-Begin with `/`, interpreted relative to the bundle root.
-
-```html
-See the <a href="/tables/customers.html">customers table</a> for the join key.
-```
-
-This is the **recommended** form when the bundle is served from the root
-of an origin. When opened from the filesystem, prefer relative links
-(§5.2), since `file://` has no notion of a bundle root.
-
-### 5.2 Relative links
+### 5.1 Relative links (recommended)
 
 Standard relative URLs.
 
@@ -288,6 +278,19 @@ See the <a href="./other.html">neighboring concept</a>.
 
 Relative links resolve correctly whether the bundle is opened from disk
 (`file://`) or served over HTTP, which makes them the most portable form.
+
+### 5.2 Root-relative links (served bundles only)
+
+Begin with `/`, interpreted relative to the origin root.
+
+```html
+See the <a href="/tables/customers.html">customers table</a> for the join key.
+```
+
+Root-relative links are useful when the bundle is served from the root of
+an origin. They are not portable to `file://`, because the filesystem has
+no notion of a bundle root. Producers who want bundles to open directly
+from disk SHOULD use relative links instead.
 
 ### 5.3 Link semantics
 
@@ -355,14 +358,14 @@ date-grouped entries, newest first:
 
   <h2><time datetime="2026-05-22T14:30-07:00">2026-05-22, 2:30pm PDT</time></h2>
   <ul>
-    <li><strong>Update</strong>: Added new BigQuery table reference for <a href="/tables/customer-metrics.html">Customer Metrics</a>.</li>
-    <li><strong>Creation</strong>: Established the <a href="/playbooks/dataplex.html">Dataplex Playbook</a>.</li>
+    <li><strong>Update</strong>: Added new BigQuery table reference for <a href="tables/customer-metrics.html">Customer Metrics</a>.</li>
+    <li><strong>Creation</strong>: Established the <a href="playbooks/dataplex.html">Dataplex Playbook</a>.</li>
   </ul>
 
   <h2><time datetime="2026-05-15">2026-05-15</time></h2>
   <ul>
     <li><strong>Initialization</strong>: Created foundational directory structure.</li>
-    <li><strong>Update</strong>: Added progressive-disclosure guidelines to the root <a href="/sitemap.html">sitemap</a>.</li>
+    <li><strong>Update</strong>: Added progressive-disclosure guidelines to the root <a href="sitemap.html">sitemap</a>.</li>
   </ul>
 </body>
 ```
@@ -395,9 +398,9 @@ document, numbered, using `<cite>` and `<a>`:
 </ol>
 ```
 
-Citation links MAY be absolute URLs, bundle-relative paths, or paths into
-a `references/` subdirectory that mirrors external material as
-first-class OKF concepts.
+Citation links MAY be absolute URLs, relative paths, or paths into a
+`references/` subdirectory that mirrors external material as first-class
+OKF concepts.
 
 ---
 
@@ -493,8 +496,8 @@ my_bundle/
 </head>
 <body>
   <p>The sales dataset contains transactional tables, including
-     <a href="/tables/orders.html">orders</a> and
-     <a href="/tables/customers.html">customers</a>.</p>
+     <a href="../tables/orders.html">orders</a> and
+     <a href="../tables/customers.html">customers</a>.</p>
 </body>
 </html>
 ```
@@ -519,11 +522,11 @@ my_bundle/
     <thead><tr><th>Column</th><th>Type</th><th>Description</th></tr></thead>
     <tbody>
       <tr><td><code>order_id</code></td><td>STRING</td><td>Unique order identifier.</td></tr>
-      <tr><td><code>customer_id</code></td><td>STRING</td><td>FK to <a href="/tables/customers.html">customers</a>.</td></tr>
+      <tr><td><code>customer_id</code></td><td>STRING</td><td>FK to <a href="./customers.html">customers</a>.</td></tr>
       <tr><td><code>total_usd</code></td><td>NUMERIC</td><td>Order total in USD.</td></tr>
     </tbody>
   </table>
-  <p>Part of the <a href="/datasets/sales.html">sales dataset</a>.</p>
+  <p>Part of the <a href="../datasets/sales.html">sales dataset</a>.</p>
 </body>
 </html>
 ```

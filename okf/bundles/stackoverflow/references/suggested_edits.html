@@ -9,13 +9,29 @@
   <link rel="describes" href="https://meta.stackexchange.com/questions/2677/database-schema-documentation-for-the-public-data-dump-and-sede">
   <meta name="keywords" content="suggested edits, posts, schema, data dump">
   <meta name="last-modified" content="2026-05-28T23:35:39+00:00">
+  <link rel="up" href="sitemap.html">
   <style>body{font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem;color:#1a1a1a}h1{font-size:1.5rem;border-bottom:1px solid #eee;padding-bottom:.2rem}h2{font-size:1.2rem}table{border-collapse:collapse;width:100%;margin:1rem 0}th,td{border:1px solid #ddd;padding:.4rem .6rem;text-align:left}th{background:#f6f8fa}code{background:#f6f8fa;padding:.1rem .3rem;border-radius:3px;font:.9em ui-monospace,Menlo,Consolas,monospace}pre{background:#f6f8fa;padding:.8rem;overflow:auto;border-radius:6px}pre code{background:none;padding:0}a{color:#0366d6}</style>
 </head>
 <body>
+<nav class="breadcrumb"><a href="sitemap.html">Up to sitemap</a></nav>
 <p>This table stores information about suggested edits to posts that are awaiting review. If both <code>ApprovalDate</code> and <code>RejectionDate</code> are null, then the edit is still in review.</p>
 <h2>Schema</h2>
-<ul><li><code>Id</code> (INTEGER) - Unique identifier for the suggested edit.</li><li><code>PostId</code> (INTEGER) - The ID of the post to which the suggested edit applies. Links to the <code>posts</code> tables (<code>posts_questions</code> or <code>posts_answers</code>).</li><li><code>CreationDate</code> (TIMESTAMP) - The date and time the suggested edit was created.</li><li><code>ApprovalDate</code> (TIMESTAMP) - The date and time the suggested edit was approved. Null if not yet approved.</li><li><code>RejectionDate</code> (TIMESTAMP) - The date and time the suggested edit was rejected. Null if not yet rejected.</li><li><code>OwnerUserId</code> (INTEGER) - The ID of the user who suggested the edit. Links to the <code>users</code> table.</li><li><code>Comment</code> (STRING) - A comment provided with the suggested edit. Nullable.</li><li><code>Text</code> (STRING) - The proposed new body text for the post. Nullable.</li><li><code>Title</code> (STRING) - The proposed new title for the post. Nullable.</li><li><code>Tags</code> (STRING) - The proposed new tags for the post. Nullable.</li><li><code>RevisionGUID</code> (STRING) - A GUID for the revision.</li></ul>
+<ul>
+  <li><code>Id</code> (INTEGER) - Unique identifier for the suggested edit.</li>
+  <li><code>PostId</code> (INTEGER) - The ID of the post to which the suggested edit applies. Links to the <code>posts</code> tables (<code>posts_questions</code> or <code>posts_answers</code>).</li>
+  <li><code>CreationDate</code> (TIMESTAMP) - The date and time the suggested edit was created.</li>
+  <li><code>ApprovalDate</code> (TIMESTAMP) - The date and time the suggested edit was approved. Null if not yet approved.</li>
+  <li><code>RejectionDate</code> (TIMESTAMP) - The date and time the suggested edit was rejected. Null if not yet rejected.</li>
+  <li><code>OwnerUserId</code> (INTEGER) - The ID of the user who suggested the edit. Links to the <code>users</code> table.</li>
+  <li><code>Comment</code> (STRING) - A comment provided with the suggested edit. Nullable.</li>
+  <li><code>Text</code> (STRING) - The proposed new body text for the post. Nullable.</li>
+  <li><code>Title</code> (STRING) - The proposed new title for the post. Nullable.</li>
+  <li><code>Tags</code> (STRING) - The proposed new tags for the post. Nullable.</li>
+  <li><code>RevisionGUID</code> (STRING) - A GUID for the revision.</li>
+</ul>
 <h1>Citations</h1>
-<ul><li><a href="https://meta.stackexchange.com/questions/2677/database-schema-documentation-for-the-public-data-dump-and-sede">Database schema documentation for the public data dump and SEDE</a></li></ul>
+<ul>
+  <li><cite><a href="https://meta.stackexchange.com/questions/2677/database-schema-documentation-for-the-public-data-dump-and-sede">Database schema documentation for the public data dump and SEDE</a></cite></li>
+</ul>
 </body>
 </html>

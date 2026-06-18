@@ -9,72 +9,308 @@
   <link rel="describes" href="https://bigquery.googleapis.com/v2/projects/bigquery-public-data/datasets/ga4_obfuscated_sample_ecommerce/tables/events_*">
   <meta name="keywords" content="events, Google Analytics, BigQuery, ecommerce, schema, basic queries, advanced queries">
   <meta name="last-modified" content="2026-05-28T22:53:05+00:00">
+  <link rel="up" href="sitemap.html">
   <style>body{font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem;color:#1a1a1a}h1{font-size:1.5rem;border-bottom:1px solid #eee;padding-bottom:.2rem}h2{font-size:1.2rem}table{border-collapse:collapse;width:100%;margin:1rem 0}th,td{border:1px solid #ddd;padding:.4rem .6rem;text-align:left}th{background:#f6f8fa}code{background:#f6f8fa;padding:.1rem .3rem;border-radius:3px;font:.9em ui-monospace,Menlo,Consolas,monospace}pre{background:#f6f8fa;padding:.8rem;overflow:auto;border-radius:6px}pre code{background:none;padding:0}a{color:#0366d6}</style>
 </head>
 <body>
+<nav class="breadcrumb"><a href="sitemap.html">Up to sitemap</a></nav>
 <h1>Overview</h1>
 <p>The <code>events_</code> table is a sharded BigQuery table containing Google Analytics event export data from the <code>ga4_obfuscated_sample_ecommerce</code> dataset.</p>
 <h1>Metrics</h1>
-<ul><li><a href="../references/metrics/event_count.html">Event Count</a> — Total number of events.</li><li><a href="../references/metrics/user_count.html">User Count</a> — Total number of unique users.</li><li><a href="../references/metrics/day_count.html">Day Count</a> — Total number of unique days.</li><li><a href="../references/metrics/new_user_count.html">New User Count</a> — The number of unique users who triggered a first_visit or first_open event.</li><li><a href="../references/metrics/avg_transactions_per_purchaser.html">Average Transactions Per Purchaser</a> — The average number of transactions made by purchasers.</li><li><a href="../references/metrics/avg_pageviews.html">Average Pageviews</a> — The average number of pageviews per user.</li><li><a href="../references/metrics/avg_spend_per_purchase_session_by_user.html">Average Spend Per Purchase Session By User</a> — The average amount of money spent per purchase session for each individual user.</li><li><a href="../references/metrics/overall_avg_spend_per_purchase_session.html">Overall Average Spend Per Purchase Session</a> — The overall average amount spent across all unique purchase sessions.</li></ul>
+<ul>
+  <li><a href="../references/metrics/event_count.html">Event Count</a> — Total number of events.</li>
+  <li><a href="../references/metrics/user_count.html">User Count</a> — Total number of unique users.</li>
+  <li><a href="../references/metrics/day_count.html">Day Count</a> — Total number of unique days.</li>
+  <li><a href="../references/metrics/new_user_count.html">New User Count</a> — The number of unique users who triggered a first_visit or first_open event.</li>
+  <li><a href="../references/metrics/avg_transactions_per_purchaser.html">Average Transactions Per Purchaser</a> — The average number of transactions made by purchasers.</li>
+  <li><a href="../references/metrics/avg_pageviews.html">Average Pageviews</a> — The average number of pageviews per user.</li>
+  <li><a href="../references/metrics/avg_spend_per_purchase_session_by_user.html">Average Spend Per Purchase Session By User</a> — The average amount of money spent per purchase session for each individual user.</li>
+  <li><a href="../references/metrics/overall_avg_spend_per_purchase_session.html">Overall Average Spend Per Purchase Session</a> — The overall average amount spent across all unique purchase sessions.</li>
+</ul>
 <h1>Schema</h1>
 <p>The <code>events_YYYYMMDD</code> table, created daily, and <code>events_intraday_YYYYMMDD</code> (for streaming export) contain the following fields:</p>
 <h2>event</h2>
 <p>The event fields contain information that uniquely identifies an event.</p>
-<ul><li><code>batch_event_index</code> (INTEGER): A number indicating the sequential order of each event within a batch based on their order of occurrence on the device.</li><li><code>batch_ordering_id</code> (INTEGER): A monotonically increasing number that is incremented each time a network request is sent from a given page.</li><li><code>batch_page_id</code> (INTEGER): A sequential number assigned to a page that increases for each subsequent page within an engagement.</li><li><code>event_date</code> (STRING): The date when the event was logged (YYYYMMDD format in the registered timezone of your app).</li><li><code>event_timestamp</code> (INTEGER): The time (in microseconds, UTC) when the event was received by Google Analytics. Multiple events can share the same timestamp if sent in the same request.</li><li><code>event_previous_timestamp</code> (INTEGER): The time (in microseconds, UTC) when the previous event happened.</li><li><code>event_name</code> (STRING): The name of the event.</li><li><code>event_value_in_usd</code> (FLOAT): The currency-converted value (in USD) of the event's "value" parameter.</li><li><code>event_bundle_sequence_id</code> (INTEGER): The sequential ID of the bundle in which these events were uploaded.</li><li><code>event_server_timestamp_offset</code> (INTEGER): Timestamp offset between collection time and upload time in micros.</li></ul>
+<ul>
+  <li><code>batch_event_index</code> (INTEGER): A number indicating the sequential order of each event within a batch based on their order of occurrence on the device.</li>
+  <li><code>batch_ordering_id</code> (INTEGER): A monotonically increasing number that is incremented each time a network request is sent from a given page.</li>
+  <li><code>batch_page_id</code> (INTEGER): A sequential number assigned to a page that increases for each subsequent page within an engagement.</li>
+  <li><code>event_date</code> (STRING): The date when the event was logged (YYYYMMDD format in the registered timezone of your app).</li>
+  <li><code>event_timestamp</code> (INTEGER): The time (in microseconds, UTC) when the event was received by Google Analytics. Multiple events can share the same timestamp if sent in the same request.</li>
+  <li><code>event_previous_timestamp</code> (INTEGER): The time (in microseconds, UTC) when the previous event happened.</li>
+  <li><code>event_name</code> (STRING): The name of the event.</li>
+  <li><code>event_value_in_usd</code> (FLOAT): The currency-converted value (in USD) of the event's "value" parameter.</li>
+  <li><code>event_bundle_sequence_id</code> (INTEGER): The sequential ID of the bundle in which these events were uploaded.</li>
+  <li><code>event_server_timestamp_offset</code> (INTEGER): Timestamp offset between collection time and upload time in micros.</li>
+</ul>
 <h3>event_params RECORD</h3>
 <p>The <code>event_params</code> RECORD can store campaign-level and contextual event parameters as well as any user-defined event parameters. The <code>event_params</code> RECORD is repeated for each key that is associated with an event.</p>
-<ul><li><code>event_params.key</code> (STRING): The name of the event parameter.</li><li><code>event_params.value</code> (RECORD): A record containing the event parameter's value.</li><li><code>event_params.value.string_value</code> (STRING): If the event parameter is represented by a string, such as a URL or campaign name, it is populated in this field.</li><li><code>event_params.value.int_value</code> (INTEGER): If the event parameter is represented by an integer, it is populated in this field.</li><li><code>event_params.value.double_value</code> (FLOAT): If the event parameter is represented by a double value, it is populated in this field.</li><li><code>event_params.value.float_value</code> (FLOAT): If the event parameter is represented by a floating point value, it is populated in this field. This field is not currently in use.</li><li><code>event_params.key = 'page_location'</code> (STRING): The URL of the page viewed.</li><li><code>event_params.key = 'page_title'</code> (STRING): The title of the page viewed.</li><li><code>event_params.key = 'ga_session_id'</code> (INTEGER): The ID of the Google Analytics session.</li><li><code>event_params.key = 'ga_session_number'</code> (INTEGER): The sequential number of the session for a user.</li></ul>
+<ul>
+  <li><code>event_params.key</code> (STRING): The name of the event parameter.</li>
+  <li><code>event_params.value</code> (RECORD): A record containing the event parameter's value.</li>
+  <li><code>event_params.value.string_value</code> (STRING): If the event parameter is represented by a string, such as a URL or campaign name, it is populated in this field.</li>
+  <li><code>event_params.value.int_value</code> (INTEGER): If the event parameter is represented by an integer, it is populated in this field.</li>
+  <li><code>event_params.value.double_value</code> (FLOAT): If the event parameter is represented by a double value, it is populated in this field.</li>
+  <li><code>event_params.value.float_value</code> (FLOAT): If the event parameter is represented by a floating point value, it is populated in this field. This field is not currently in use.</li>
+  <li><code>event_params.key = 'page_location'</code> (STRING): The URL of the page viewed.</li>
+  <li><code>event_params.key = 'page_title'</code> (STRING): The title of the page viewed.</li>
+  <li><code>event_params.key = 'ga_session_id'</code> (INTEGER): The ID of the Google Analytics session.</li>
+  <li><code>event_params.key = 'ga_session_number'</code> (INTEGER): The sequential number of the session for a user.</li>
+</ul>
 <h3>item_params RECORD</h3>
 <p>The <code>item_params</code> RECORD can store item parameters as well as any user-defined item parameters.</p>
-<ul><li><code>item_params.key</code> (STRING): The name of the item parameter.</li><li><code>item_params.value</code> (RECORD): A record containing the item parameter’s value.</li><li><code>item_params.value.string_value</code> (STRING): If the item parameter is represented by a string, it is populated in this field.</li><li><code>item_params.value.int_value</code> (INTEGER): If the item parameter is represented by an integer, it is populated in this field.</li><li><code>item_params.value.double_value</code> (FLOAT): If the item parameter is represented by a double value, it is populated in this field.</li><li><code>item_params.value.float_value</code> (FLOAT): If the item parameter is represented by a floating point value, it is populated in this field.</li></ul>
+<ul>
+  <li><code>item_params.key</code> (STRING): The name of the item parameter.</li>
+  <li><code>item_params.value</code> (RECORD): A record containing the item parameter’s value.</li>
+  <li><code>item_params.value.string_value</code> (STRING): If the item parameter is represented by a string, it is populated in this field.</li>
+  <li><code>item_params.value.int_value</code> (INTEGER): If the item parameter is represented by an integer, it is populated in this field.</li>
+  <li><code>item_params.value.double_value</code> (FLOAT): If the item parameter is represented by a double value, it is populated in this field.</li>
+  <li><code>item_params.value.float_value</code> (FLOAT): If the item parameter is represented by a floating point value, it is populated in this field.</li>
+</ul>
 <h2>user</h2>
 <p>The user fields contain information that uniquely identifies the user associated with the event.</p>
-<ul><li><code>is_active_user</code> (BOOLEAN): Whether the user was active (True) or inactive (False) at any point in the calendar day. This field is only populated in the daily tables (<code>events_YYYYMMDD</code>).</li><li><code>user_id</code> (STRING): The unique ID assigned to a user.</li><li><code>user_pseudo_id</code> (STRING): The pseudonymous id (e.g., app instance ID) for the user. A unique identifier that is assigned to a user when they first open the app or visit the site.</li><li><code>user_first_touch_timestamp</code> (INTEGER): The time (in microseconds) at which the user first opened the app or visited the site.</li></ul>
+<ul>
+  <li><code>is_active_user</code> (BOOLEAN): Whether the user was active (True) or inactive (False) at any point in the calendar day. This field is only populated in the daily tables (<code>events_YYYYMMDD</code>).</li>
+  <li><code>user_id</code> (STRING): The unique ID assigned to a user.</li>
+  <li><code>user_pseudo_id</code> (STRING): The pseudonymous id (e.g., app instance ID) for the user. A unique identifier that is assigned to a user when they first open the app or visit the site.</li>
+  <li><code>user_first_touch_timestamp</code> (INTEGER): The time (in microseconds) at which the user first opened the app or visited the site.</li>
+</ul>
 <h3>privacy_info fields</h3>
 <p>The <code>privacy_info</code> fields contain information based on the consent status of a user when consent mode is enabled.</p>
-<ul><li><code>privacy_info.ads_storage</code> (STRING): Whether ad targeting is enabled for a user. Possible values: Yes, No, Unset</li><li><code>privacy_info.analytics_storage</code> (STRING): Whether Analytics storage is enabled for the user. Possible values: Yes, No, Unset</li><li><code>privacy_info.uses_transient_token</code> (STRING): Whether a web user has denied Analytics storage and the developer has enabled measurement without cookies based on transient tokens in server data. Possible values: Yes, No, Unset</li></ul>
+<ul>
+  <li><code>privacy_info.ads_storage</code> (STRING): Whether ad targeting is enabled for a user. Possible values: Yes, No, Unset</li>
+  <li><code>privacy_info.analytics_storage</code> (STRING): Whether Analytics storage is enabled for the user. Possible values: Yes, No, Unset</li>
+  <li><code>privacy_info.uses_transient_token</code> (STRING): Whether a web user has denied Analytics storage and the developer has enabled measurement without cookies based on transient tokens in server data. Possible values: Yes, No, Unset</li>
+</ul>
 <h3>user_properties RECORD</h3>
 <p>The <code>user_properties</code> RECORD contains any user properties that you have set. It is repeated for each key that is associated with a user.</p>
-<ul><li><code>user_properties.key</code> (STRING): The name of the user property.</li><li><code>user_properties.value</code> (RECORD): A record for the user property value.</li><li><code>user_properties.value.string_value</code> (STRING): The string value of the user property.</li><li><code>user_properties.value.int_value</code> (INTEGER): The integer value of the user property.</li><li><code>user_properties.value.double_value</code> (FLOAT): The double value of the user property.</li><li><code>user_properties.value.float_value</code> (FLOAT): This field is currently unused.</li><li><code>user_properties.value.set_timestamp_micros</code> (INTEGER): The time (in microseconds) at which the user property was last set.</li></ul>
+<ul>
+  <li><code>user_properties.key</code> (STRING): The name of the user property.</li>
+  <li><code>user_properties.value</code> (RECORD): A record for the user property value.</li>
+  <li><code>user_properties.value.string_value</code> (STRING): The string value of the user property.</li>
+  <li><code>user_properties.value.int_value</code> (INTEGER): The integer value of the user property.</li>
+  <li><code>user_properties.value.double_value</code> (FLOAT): The double value of the user property.</li>
+  <li><code>user_properties.value.float_value</code> (FLOAT): This field is currently unused.</li>
+  <li><code>user_properties.value.set_timestamp_micros</code> (INTEGER): The time (in microseconds) at which the user property was last set.</li>
+</ul>
 <h3>user_ltv RECORD</h3>
 <p>The <code>user_ltv</code> RECORD contains Lifetime Value information about the user. This RECORD is not populated in intraday tables.</p>
-<ul><li><code>user_ltv.revenue</code> (FLOAT): The Lifetime Value (revenue) of the user. This field is not populated in intraday tables.</li><li><code>user_ltv.currency</code> (STRING): The Lifetime Value (currency) of the user. This field is not populated in intraday tables.</li></ul>
+<ul>
+  <li><code>user_ltv.revenue</code> (FLOAT): The Lifetime Value (revenue) of the user. This field is not populated in intraday tables.</li>
+  <li><code>user_ltv.currency</code> (STRING): The Lifetime Value (currency) of the user. This field is not populated in intraday tables.</li>
+</ul>
 <h2>device</h2>
 <p>The device RECORD contains information about the device from which the event originated.</p>
-<ul><li><code>device.category</code> (STRING): The device category (mobile, tablet, desktop).</li><li><code>device.mobile_brand_name</code> (STRING): The device brand name.</li><li><code>device.mobile_model_name</code> (STRING): The device model name.</li><li><code>device.mobile_marketing_name</code> (STRING): The device marketing name.</li><li><code>device.mobile_os_hardware_model</code> (STRING): The device model information retrieved directly from the operating system.</li><li><code>device.operating_system</code> (STRING): The operating system of the device.</li><li><code>device.operating_system_version</code> (STRING): The OS version.</li><li><code>device.vendor_id</code> (STRING): IDFV (present only if IDFA is not collected).</li><li><code>device.advertising_id</code> (STRING): Advertising ID/IDFA.</li><li><code>device.language</code> (STRING): The OS language.</li><li><code>device.time_zone_offset_seconds</code> (INTEGER): The offset from GMT in seconds.</li><li><code>device.is_limited_ad_tracking</code> (BOOLEAN): The device's Limit Ad Tracking setting. On iOS14+, returns false if the IDFA is non-zero.</li><li><code>device.web_info.browser</code> (STRING): The browser in which the user viewed content.</li><li><code>device.web_info.browser_version</code> (STRING): The version of the browser in which the user viewed content.</li><li><code>device.web_info.hostname</code> (STRING): The hostname associated with the logged event.</li></ul>
+<ul>
+  <li><code>device.category</code> (STRING): The device category (mobile, tablet, desktop).</li>
+  <li><code>device.mobile_brand_name</code> (STRING): The device brand name.</li>
+  <li><code>device.mobile_model_name</code> (STRING): The device model name.</li>
+  <li><code>device.mobile_marketing_name</code> (STRING): The device marketing name.</li>
+  <li><code>device.mobile_os_hardware_model</code> (STRING): The device model information retrieved directly from the operating system.</li>
+  <li><code>device.operating_system</code> (STRING): The operating system of the device.</li>
+  <li><code>device.operating_system_version</code> (STRING): The OS version.</li>
+  <li><code>device.vendor_id</code> (STRING): IDFV (present only if IDFA is not collected).</li>
+  <li><code>device.advertising_id</code> (STRING): Advertising ID/IDFA.</li>
+  <li><code>device.language</code> (STRING): The OS language.</li>
+  <li><code>device.time_zone_offset_seconds</code> (INTEGER): The offset from GMT in seconds.</li>
+  <li><code>device.is_limited_ad_tracking</code> (BOOLEAN): The device's Limit Ad Tracking setting. On iOS14+, returns false if the IDFA is non-zero.</li>
+  <li><code>device.web_info.browser</code> (STRING): The browser in which the user viewed content.</li>
+  <li><code>device.web_info.browser_version</code> (STRING): The version of the browser in which the user viewed content.</li>
+  <li><code>device.web_info.hostname</code> (STRING): The hostname associated with the logged event.</li>
+</ul>
 <h2>geo</h2>
 <p>The geo RECORD contains information about the geographic location where the event was initiated.</p>
-<ul><li><code>geo.continent</code> (STRING): The continent from which events were reported, based on IP address.</li><li><code>geo.sub_continent</code> (STRING): The subcontinent from which events were reported, based on IP address.</li><li><code>geo.country</code> (STRING): The country from which events were reported, based on IP address.</li><li><code>geo.region</code> (STRING): The region from which events were reported, based on IP address.</li><li><code>geo.metro</code> (STRING): The metro from which events were reported, based on IP address.</li><li><code>geo.city</code> (STRING): The city from which events were reported, based on IP address.</li></ul>
+<ul>
+  <li><code>geo.continent</code> (STRING): The continent from which events were reported, based on IP address.</li>
+  <li><code>geo.sub_continent</code> (STRING): The subcontinent from which events were reported, based on IP address.</li>
+  <li><code>geo.country</code> (STRING): The country from which events were reported, based on IP address.</li>
+  <li><code>geo.region</code> (STRING): The region from which events were reported, based on IP address.</li>
+  <li><code>geo.metro</code> (STRING): The metro from which events were reported, based on IP address.</li>
+  <li><code>geo.city</code> (STRING): The city from which events were reported, based on IP address.</li>
+</ul>
 <h2>app_info</h2>
 <p>The <code>app_info</code> RECORD contains information about the app in which the event was initiated.</p>
-<ul><li><code>app_info.id</code> (STRING): The package name or bundle ID of the app.</li><li><code>app_info.firebase_app_id</code> (STRING): The Firebase App ID associated with the app.</li><li><code>app_info.install_source</code> (STRING): The store that installed the app.</li><li><code>app_info.version</code> (STRING): The app's versionName (Android) or short bundle version.</li></ul>
+<ul>
+  <li><code>app_info.id</code> (STRING): The package name or bundle ID of the app.</li>
+  <li><code>app_info.firebase_app_id</code> (STRING): The Firebase App ID associated with the app.</li>
+  <li><code>app_info.install_source</code> (STRING): The store that installed the app.</li>
+  <li><code>app_info.version</code> (STRING): The app's versionName (Android) or short bundle version.</li>
+</ul>
 <h2>collected_traffic_source</h2>
 <p>The <code>collected_traffic_source</code> RECORD contains the traffic source data that was present within the events that were collected.</p>
-<ul><li><code>manual_campaign_id</code> (STRING): The manual campaign id (utm_id) that was collected with the event.</li><li><code>manual_campaign_name</code> (STRING): The manual campaign name (utm_campaign) that was collected with the event.</li><li><code>manual_source</code> (STRING): The manual campaign source (utm_source) that was collected with the event. Also includes parsed parameters from referral params, not just UTM values.</li><li><code>manual_medium</code> (STRING): The manual campaign medium (utm_medium) that was collected with the event. Also includes parsed parameters from referral params, not just UTM values.</li><li><code>manual_term</code> (STRING): The manual campaign keyword/term (utm_term) that was collected with the event.</li><li><code>manual_content</code> (STRING): The additional manual campaign metadata (utm_content) that was collected with the event.</li><li><code>manual_creative_format</code> (STRING): The manual campaign creative format (utm_creative_format) that was collected with the event.</li><li><code>manual_marketing_tactic</code> (STRING): The manual campaign marketing tactic (utm_marketing_tactic) that was collected with the event.</li><li><code>manual_source_platform</code> (STRING): The manual campaign source platform (utm_source_platform) that was collected with the event.</li><li><code>gclid</code> (STRING): The Google click identifier that was collected with the event.</li><li><code>dclid</code> (STRING): The DoubleClick Click Identifier for Display and Video 360 and Campaign Manager 360 that was collected with the event.</li><li><code>srsltid</code> (STRING): The Google Merchant Center identifier that was collected with the event.</li></ul>
+<ul>
+  <li><code>manual_campaign_id</code> (STRING): The manual campaign id (utm_id) that was collected with the event.</li>
+  <li><code>manual_campaign_name</code> (STRING): The manual campaign name (utm_campaign) that was collected with the event.</li>
+  <li><code>manual_source</code> (STRING): The manual campaign source (utm_source) that was collected with the event. Also includes parsed parameters from referral params, not just UTM values.</li>
+  <li><code>manual_medium</code> (STRING): The manual campaign medium (utm_medium) that was collected with the event. Also includes parsed parameters from referral params, not just UTM values.</li>
+  <li><code>manual_term</code> (STRING): The manual campaign keyword/term (utm_term) that was collected with the event.</li>
+  <li><code>manual_content</code> (STRING): The additional manual campaign metadata (utm_content) that was collected with the event.</li>
+  <li><code>manual_creative_format</code> (STRING): The manual campaign creative format (utm_creative_format) that was collected with the event.</li>
+  <li><code>manual_marketing_tactic</code> (STRING): The manual campaign marketing tactic (utm_marketing_tactic) that was collected with the event.</li>
+  <li><code>manual_source_platform</code> (STRING): The manual campaign source platform (utm_source_platform) that was collected with the event.</li>
+  <li><code>gclid</code> (STRING): The Google click identifier that was collected with the event.</li>
+  <li><code>dclid</code> (STRING): The DoubleClick Click Identifier for Display and Video 360 and Campaign Manager 360 that was collected with the event.</li>
+  <li><code>srsltid</code> (STRING): The Google Merchant Center identifier that was collected with the event.</li>
+</ul>
 <h2>session_traffic_source_last_click</h2>
 <p>The <code>session_traffic_source_last_click</code> RECORD contains the last-click attributed session traffic source data across Google ads and manual contexts, where available.</p>
-<ul><li><code>session_traffic_source_last_click.manual_campaign.campaign_id</code> (STRING): The ID of the last clicked manual campaign.</li><li><code>session_traffic_source_last_click.manual_campaign.campaign_name</code> (STRING): The name of the last clicked manual campaign.</li><li><code>session_traffic_source_last_click.manual_campaign.medium</code> (STRING): The medium of the last clicked manual campaign (e.g., paid search, organic search, email).</li><li><code>session_traffic_source_last_click.manual_campaign.term</code> (STRING): The keyword/search term of the last clicked manual campaign.</li><li><code>session_traffic_source_last_click.manual_campaign.content</code> (STRING): Additional metadata of the last clicked manual campaign.</li><li><code>session_traffic_source_last_click.manual_campaign.source_platform</code> (STRING): The platform of the last clicked manual campaign (e.g., search engine, social media).</li><li><code>session_traffic_source_last_click.manual_campaign.source</code> (STRING): The specific source within the platform of the last clicked manual campaign.</li><li><code>session_traffic_source_last_click.manual_campaign.creative_format</code> (STRING): The format of the creative of the last clicked manual campaign.</li><li><code>session_traffic_source_last_click.manual_campaign.marketing_tactic</code> (STRING): The marketing tactic of the last clicked manual campaign.</li><li><code>session_traffic_source_last_click.google_ads_campaign.customer_id</code> (STRING): The customer ID associated with the Google Ads account.</li><li><code>session_traffic_source_last_click.google_ads_campaign.account_name</code> (STRING): The name of the Google Ads account.</li><li><code>session_traffic_source_last_click.google_ads_campaign.campaign_id</code> (STRING): The ID of the Google Ads campaign.</li><li><code>session_traffic_source_last_click.google_ads_campaign.campaign_name</code> (STRING): The name of the Google Ads campaign.</li><li><code>session_traffic_source_last_click.google_ads_campaign.ad_group_id</code> (STRING): The ID of the ad group within the Google Ads campaign.</li><li><code>session_traffic_source_last_click.google_ads_campaign.ad_group_name</code> (STRING): The name of the ad group within the Google Ads campaign.</li><li><code>session_traffic_source_last_click.cross_channel_campaign.campaign_name</code> (STRING): The name of the last clicked cross-channel campaign.</li><li><code>session_traffic_source_last_click.cross_channel_campaign.campaign_id</code> (STRING): The ID of the last clicked cross-channel campaign.</li><li><code>session_traffic_source_last_click.cross_channel_campaign.source_platform</code> (STRING): The platform of the last clicked cross-channel campaign.</li><li><code>session_traffic_source_last_click.cross_channel_campaign.source</code> (STRING): The specific source within the platform of the last clicked cross-channel campaign.</li><li><code>session_traffic_source_last_click.cross_channel_campaign.medium</code> (STRING): The medium of the last clicked cross-channel campaign.</li><li><code>session_traffic_source_last_click.sa360_campaign.campaign_name</code> (STRING): The name of the last clicked SA360 campaign.</li><li><code>session_traffic_source_last_click.sa360_campaign.source</code> (STRING): The specific source within the platform of the last clicked SA360 campaign.</li><li><code>session_traffic_source_last_click.sa360_campaign.medium</code> (STRING): The medium of the last clicked SA360 campaign.</li><li><code>session_traffic_source_last_click.sa360_campaign.ad_group_id</code> (STRING): The ID of the ad group within the SA360 campaign.</li><li><code>session_traffic_source_last_click.sa360_campaign.ad_group_name</code> (STRING): The name of the ad group within the SA360 campaign.</li><li><code>session_traffic_source_last_click.sa360_campaign.campaign_id</code> (STRING): The ID of the last clicked SA360 campaign.</li><li><code>session_traffic_source_last_click.sa360_campaign.creative_format</code> (STRING): The format of the creative of the last clicked SA360 campaign.</li><li><code>session_traffic_source_last_click.sa360_campaign.engine_account_name</code> (STRING): The name of the SA360 engine account.</li><li><code>session_traffic_source_last_click.sa360_campaign.engine_account_type</code> (STRING): The type of engine account containing the SA360 campaign.</li><li><code>session_traffic_source_last_click.sa360_campaign.manager_account_name</code> (STRING): The name of the SA360 manager account.</li><li><code>session_traffic_source_last_click.dv360_campaign.advertiser_id</code> (STRING): The ID of the DV360 advertiser.</li><li><code>session_traffic_source_last_click.dv360_campaign.advertiser_name</code> (STRING): The name of the DV360 advertiser.</li><li><code>session_traffic_source_last_click.dv360_campaign.campaign_id</code> (STRING): The ID of the last clicked DV360 campaign.</li><li><code>session_traffic_source_last_click.dv360_campaign.campaign_name</code> (STRING): The name of the last clicked DV360 campaign.</li><li><code>session_traffic_source_last_click.dv360_campaign.creative_id</code> (STRING): The ID of the creative of the last clicked DV360 campaign.</li><li><code>session_traffic_source_last_click.dv360_campaign.creative_format</code> (STRING): The format of the creative of the last clicked DV360 campaign.</li><li><code>session_traffic_source_last_click.dv360_campaign.creative_name</code> (STRING): The name of the creative of the last clicked DV360 campaign.</li><li><code>session_traffic_source_last_click.dv360_campaign.marketing_tactic</code> (STRING): The marketing tactic of the last clicked DV360 campaign.</li><li><code>session_traffic_source_last_click.dv360_campaign.exchange_id</code> (STRING): The exchange ID of the last clicked DV360 campaign.</li><li><code>session_traffic_source_last_click.dv360_campaign.exchange_name</code> (STRING): The exchange name of the last clicked DV360 campaign.</li><li><code>session_traffic_source_last_click.dv360_campaign.insertion_order_id</code> (STRING): The ID of the insertion order in the last clicked DV360 campaign.</li><li><code>session_traffic_source_last_click.dv360_campaign.insertion_order_name</code> (STRING): The name of the insertion order in the last clicked DV360 campaign.</li><li><code>session_traffic_source_last_click.dv360_campaign.line_item_id</code> (STRING): The ID of the line item in the last clicked DV360 campaign.</li><li><code>session_traffic_source_last_click.dv360_campaign.line_item_name</code> (STRING): The name of the line item in the last clicked DV360 campaign.</li><li><code>session_traffic_source_last_click.dv360_campaign.partner_id</code> (STRING): The ID of the DV360 partner.</li><li><code>session_traffic_source_last_click.dv360_campaign.partner_name</code> (STRING): The name of the DV360 partner.</li><li><code>session_traffic_source_last_click.dv360_campaign.source</code> (STRING): The specific source within the platform of the last clicked DV360 campaign.</li><li><code>session_traffic_source_last_click.dv360_campaign.medium</code> (STRING): The medium of the last clicked DV360 campaign.</li><li><code>session_traffic_source_last_click.cm360_campaign.account_id</code> (STRING): The ID of the CM360 account.</li><li><code>session_traffic_source_last_click.cm360_campaign.account_name</code> (STRING): The name of the CM360 account.</li><li><code>session_traffic_source_last_click.cm360_campaign.advertiser_id</code> (STRING): The ID of the CM360 advertiser.</li><li><code>session_traffic_source_last_click.cm360_campaign.advertiser_name</code> (STRING): The name of the CM360 advertiser.</li><li><code>session_traffic_source_last_click.cm360_campaign.campaign_id</code> (STRING): The ID of the last clicked CM360 campaign.</li><li><code>session_traffic_source_last_click.cm360_campaign.campaign_name</code> (STRING): The name of the last clicked CM360 campaign.</li><li><code>session_traffic_source_last_click.cm360_campaign.creative_id</code> (STRING): The ID of the creative of the last clicked CM360 campaign.</li><li><code>session_traffic_source_last_click.cm360_campaign.creative_format</code> (STRING): The format of the creative of the last clicked CM360 campaign.</li><li><code>session_traffic_source_last_click.cm360_campaign.creative_name</code> (STRING): The name of the creative of the last clicked CM360 campaign.</li><li><code>session_traffic_source_last_click.cm360_campaign.creative_type</code> (STRING): The creative type of the last clicked CM360 campaign.</li><li><code>session_traffic_source_last_click.cm360_campaign.creative_type_id</code> (STRING): The creative type ID of the last clicked CM360 campaign.</li><li><code>session_traffic_source_last_click.cm360_campaign.creative_version</code> (STRING): The creative version of the last clicked CM360 campaign.</li><li><code>session_traffic_source_last_click.cm360_campaign.placement_id</code> (STRING): The ID of the placement of the last clicked CM360 campaign.</li><li><code>session_traffic_source_last_click.cm360_campaign.placement_cost_structure</code> (STRING): The placement cost structure of the last clicked CM360 campaign.</li><li><code>session_traffic_source_last_click.cm360_campaign.placement_name</code> (STRING): The name of the placement of the last clicked CM360 campaign.</li><li><code>session_traffic_source_last_click.cm360_campaign.rendering_id</code> (STRING): The rendering ID of the last clicked CM360 campaign.</li><li><code>session_traffic_source_last_click.cm360_campaign.site_id</code> (STRING): The site ID of the last clicked CM360 campaign.</li><li><code>session_traffic_source_last_click.cm360_campaign.site_name</code> (STRING): The site name of the last clicked CM360 campaign.</li><li><code>session_traffic_source_last_click.cm360_campaign.source</code> (STRING): The specific source of the last clicked CM360 campaign.</li><li><code>session_traffic_source_last_click.cm360_campaign.medium</code> (STRING): The medium of the last clicked CM360 campaign.</li></ul>
+<ul>
+  <li><code>session_traffic_source_last_click.manual_campaign.campaign_id</code> (STRING): The ID of the last clicked manual campaign.</li>
+  <li><code>session_traffic_source_last_click.manual_campaign.campaign_name</code> (STRING): The name of the last clicked manual campaign.</li>
+  <li><code>session_traffic_source_last_click.manual_campaign.medium</code> (STRING): The medium of the last clicked manual campaign (e.g., paid search, organic search, email).</li>
+  <li><code>session_traffic_source_last_click.manual_campaign.term</code> (STRING): The keyword/search term of the last clicked manual campaign.</li>
+  <li><code>session_traffic_source_last_click.manual_campaign.content</code> (STRING): Additional metadata of the last clicked manual campaign.</li>
+  <li><code>session_traffic_source_last_click.manual_campaign.source_platform</code> (STRING): The platform of the last clicked manual campaign (e.g., search engine, social media).</li>
+  <li><code>session_traffic_source_last_click.manual_campaign.source</code> (STRING): The specific source within the platform of the last clicked manual campaign.</li>
+  <li><code>session_traffic_source_last_click.manual_campaign.creative_format</code> (STRING): The format of the creative of the last clicked manual campaign.</li>
+  <li><code>session_traffic_source_last_click.manual_campaign.marketing_tactic</code> (STRING): The marketing tactic of the last clicked manual campaign.</li>
+  <li><code>session_traffic_source_last_click.google_ads_campaign.customer_id</code> (STRING): The customer ID associated with the Google Ads account.</li>
+  <li><code>session_traffic_source_last_click.google_ads_campaign.account_name</code> (STRING): The name of the Google Ads account.</li>
+  <li><code>session_traffic_source_last_click.google_ads_campaign.campaign_id</code> (STRING): The ID of the Google Ads campaign.</li>
+  <li><code>session_traffic_source_last_click.google_ads_campaign.campaign_name</code> (STRING): The name of the Google Ads campaign.</li>
+  <li><code>session_traffic_source_last_click.google_ads_campaign.ad_group_id</code> (STRING): The ID of the ad group within the Google Ads campaign.</li>
+  <li><code>session_traffic_source_last_click.google_ads_campaign.ad_group_name</code> (STRING): The name of the ad group within the Google Ads campaign.</li>
+  <li><code>session_traffic_source_last_click.cross_channel_campaign.campaign_name</code> (STRING): The name of the last clicked cross-channel campaign.</li>
+  <li><code>session_traffic_source_last_click.cross_channel_campaign.campaign_id</code> (STRING): The ID of the last clicked cross-channel campaign.</li>
+  <li><code>session_traffic_source_last_click.cross_channel_campaign.source_platform</code> (STRING): The platform of the last clicked cross-channel campaign.</li>
+  <li><code>session_traffic_source_last_click.cross_channel_campaign.source</code> (STRING): The specific source within the platform of the last clicked cross-channel campaign.</li>
+  <li><code>session_traffic_source_last_click.cross_channel_campaign.medium</code> (STRING): The medium of the last clicked cross-channel campaign.</li>
+  <li><code>session_traffic_source_last_click.sa360_campaign.campaign_name</code> (STRING): The name of the last clicked SA360 campaign.</li>
+  <li><code>session_traffic_source_last_click.sa360_campaign.source</code> (STRING): The specific source within the platform of the last clicked SA360 campaign.</li>
+  <li><code>session_traffic_source_last_click.sa360_campaign.medium</code> (STRING): The medium of the last clicked SA360 campaign.</li>
+  <li><code>session_traffic_source_last_click.sa360_campaign.ad_group_id</code> (STRING): The ID of the ad group within the SA360 campaign.</li>
+  <li><code>session_traffic_source_last_click.sa360_campaign.ad_group_name</code> (STRING): The name of the ad group within the SA360 campaign.</li>
+  <li><code>session_traffic_source_last_click.sa360_campaign.campaign_id</code> (STRING): The ID of the last clicked SA360 campaign.</li>
+  <li><code>session_traffic_source_last_click.sa360_campaign.creative_format</code> (STRING): The format of the creative of the last clicked SA360 campaign.</li>
+  <li><code>session_traffic_source_last_click.sa360_campaign.engine_account_name</code> (STRING): The name of the SA360 engine account.</li>
+  <li><code>session_traffic_source_last_click.sa360_campaign.engine_account_type</code> (STRING): The type of engine account containing the SA360 campaign.</li>
+  <li><code>session_traffic_source_last_click.sa360_campaign.manager_account_name</code> (STRING): The name of the SA360 manager account.</li>
+  <li><code>session_traffic_source_last_click.dv360_campaign.advertiser_id</code> (STRING): The ID of the DV360 advertiser.</li>
+  <li><code>session_traffic_source_last_click.dv360_campaign.advertiser_name</code> (STRING): The name of the DV360 advertiser.</li>
+  <li><code>session_traffic_source_last_click.dv360_campaign.campaign_id</code> (STRING): The ID of the last clicked DV360 campaign.</li>
+  <li><code>session_traffic_source_last_click.dv360_campaign.campaign_name</code> (STRING): The name of the last clicked DV360 campaign.</li>
+  <li><code>session_traffic_source_last_click.dv360_campaign.creative_id</code> (STRING): The ID of the creative of the last clicked DV360 campaign.</li>
+  <li><code>session_traffic_source_last_click.dv360_campaign.creative_format</code> (STRING): The format of the creative of the last clicked DV360 campaign.</li>
+  <li><code>session_traffic_source_last_click.dv360_campaign.creative_name</code> (STRING): The name of the creative of the last clicked DV360 campaign.</li>
+  <li><code>session_traffic_source_last_click.dv360_campaign.marketing_tactic</code> (STRING): The marketing tactic of the last clicked DV360 campaign.</li>
+  <li><code>session_traffic_source_last_click.dv360_campaign.exchange_id</code> (STRING): The exchange ID of the last clicked DV360 campaign.</li>
+  <li><code>session_traffic_source_last_click.dv360_campaign.exchange_name</code> (STRING): The exchange name of the last clicked DV360 campaign.</li>
+  <li><code>session_traffic_source_last_click.dv360_campaign.insertion_order_id</code> (STRING): The ID of the insertion order in the last clicked DV360 campaign.</li>
+  <li><code>session_traffic_source_last_click.dv360_campaign.insertion_order_name</code> (STRING): The name of the insertion order in the last clicked DV360 campaign.</li>
+  <li><code>session_traffic_source_last_click.dv360_campaign.line_item_id</code> (STRING): The ID of the line item in the last clicked DV360 campaign.</li>
+  <li><code>session_traffic_source_last_click.dv360_campaign.line_item_name</code> (STRING): The name of the line item in the last clicked DV360 campaign.</li>
+  <li><code>session_traffic_source_last_click.dv360_campaign.partner_id</code> (STRING): The ID of the DV360 partner.</li>
+  <li><code>session_traffic_source_last_click.dv360_campaign.partner_name</code> (STRING): The name of the DV360 partner.</li>
+  <li><code>session_traffic_source_last_click.dv360_campaign.source</code> (STRING): The specific source within the platform of the last clicked DV360 campaign.</li>
+  <li><code>session_traffic_source_last_click.dv360_campaign.medium</code> (STRING): The medium of the last clicked DV360 campaign.</li>
+  <li><code>session_traffic_source_last_click.cm360_campaign.account_id</code> (STRING): The ID of the CM360 account.</li>
+  <li><code>session_traffic_source_last_click.cm360_campaign.account_name</code> (STRING): The name of the CM360 account.</li>
+  <li><code>session_traffic_source_last_click.cm360_campaign.advertiser_id</code> (STRING): The ID of the CM360 advertiser.</li>
+  <li><code>session_traffic_source_last_click.cm360_campaign.advertiser_name</code> (STRING): The name of the CM360 advertiser.</li>
+  <li><code>session_traffic_source_last_click.cm360_campaign.campaign_id</code> (STRING): The ID of the last clicked CM360 campaign.</li>
+  <li><code>session_traffic_source_last_click.cm360_campaign.campaign_name</code> (STRING): The name of the last clicked CM360 campaign.</li>
+  <li><code>session_traffic_source_last_click.cm360_campaign.creative_id</code> (STRING): The ID of the creative of the last clicked CM360 campaign.</li>
+  <li><code>session_traffic_source_last_click.cm360_campaign.creative_format</code> (STRING): The format of the creative of the last clicked CM360 campaign.</li>
+  <li><code>session_traffic_source_last_click.cm360_campaign.creative_name</code> (STRING): The name of the creative of the last clicked CM360 campaign.</li>
+  <li><code>session_traffic_source_last_click.cm360_campaign.creative_type</code> (STRING): The creative type of the last clicked CM360 campaign.</li>
+  <li><code>session_traffic_source_last_click.cm360_campaign.creative_type_id</code> (STRING): The creative type ID of the last clicked CM360 campaign.</li>
+  <li><code>session_traffic_source_last_click.cm360_campaign.creative_version</code> (STRING): The creative version of the last clicked CM360 campaign.</li>
+  <li><code>session_traffic_source_last_click.cm360_campaign.placement_id</code> (STRING): The ID of the placement of the last clicked CM360 campaign.</li>
+  <li><code>session_traffic_source_last_click.cm360_campaign.placement_cost_structure</code> (STRING): The placement cost structure of the last clicked CM360 campaign.</li>
+  <li><code>session_traffic_source_last_click.cm360_campaign.placement_name</code> (STRING): The name of the placement of the last clicked CM360 campaign.</li>
+  <li><code>session_traffic_source_last_click.cm360_campaign.rendering_id</code> (STRING): The rendering ID of the last clicked CM360 campaign.</li>
+  <li><code>session_traffic_source_last_click.cm360_campaign.site_id</code> (STRING): The site ID of the last clicked CM360 campaign.</li>
+  <li><code>session_traffic_source_last_click.cm360_campaign.site_name</code> (STRING): The site name of the last clicked CM360 campaign.</li>
+  <li><code>session_traffic_source_last_click.cm360_campaign.source</code> (STRING): The specific source of the last clicked CM360 campaign.</li>
+  <li><code>session_traffic_source_last_click.cm360_campaign.medium</code> (STRING): The medium of the last clicked CM360 campaign.</li>
+</ul>
 <h2>traffic_source</h2>
 <p>The <code>traffic_source</code> RECORD contains information about the traffic source that first acquired the user. This record is not populated in intraday tables.</p>
-<ul><li><code>traffic_source.name</code> (STRING): Name of the marketing campaign that first acquired the user. This field is not populated in intraday tables.</li><li><code>traffic_source.medium</code> (STRING): Name of the medium (paid search, organic search, email, etc.) that first acquired the user. This field is not populated in intraday tables.</li><li><code>traffic_source.source</code> (STRING): Name of the network that first acquired the user. This field is not populated in intraday tables.</li></ul>
+<ul>
+  <li><code>traffic_source.name</code> (STRING): Name of the marketing campaign that first acquired the user. This field is not populated in intraday tables.</li>
+  <li><code>traffic_source.medium</code> (STRING): Name of the medium (paid search, organic search, email, etc.) that first acquired the user. This field is not populated in intraday tables.</li>
+  <li><code>traffic_source.source</code> (STRING): Name of the network that first acquired the user. This field is not populated in intraday tables.</li>
+</ul>
 <h2>stream and platform</h2>
 <p>The stream and platform fields contain information about the stream and the app platform.</p>
-<ul><li><code>stream_id</code> (STRING): The numeric ID of the data stream from which the event originated.</li><li><code>platform</code> (STRING): The data stream platform (Web, IOS or Android) from which the event originated.</li></ul>
+<ul>
+  <li><code>stream_id</code> (STRING): The numeric ID of the data stream from which the event originated.</li>
+  <li><code>platform</code> (STRING): The data stream platform (Web, IOS or Android) from which the event originated.</li>
+</ul>
 <h2>ecommerce</h2>
 <p>This ecommerce RECORD contains information about any ecommerce events that have been setup on a website or app.</p>
-<ul><li><code>ecommerce.total_item_quantity</code> (INTEGER): Total number of items in this event, which is the sum of items.quantity.</li><li><code>ecommerce.purchase_revenue_in_usd</code> (FLOAT): Purchase revenue of this event, represented in USD with standard unit. Populated for purchase event only.</li><li><code>ecommerce.purchase_revenue</code> (FLOAT): Purchase revenue of this event, represented in local currency with standard unit. Populated for purchase event only.</li><li><code>ecommerce.refund_value_in_usd</code> (FLOAT): The amount of refund in this event, represented in USD with standard unit. Populated for refund event only.</li><li><code>ecommerce.refund_value</code> (FLOAT): The amount of refund in this event, represented in local currency with standard unit. Populated for refund event only.</li><li><code>ecommerce.shipping_value_in_usd</code> (FLOAT): The shipping cost in this event, represented in USD with standard unit.</li><li><code>ecommerce.shipping_value</code> (FLOAT): The shipping cost in this event, represented in local currency.</li><li><code>ecommerce.tax_value_in_usd</code> (FLOAT): The tax value in this event, represented in USD with standard unit.</li><li><code>ecommerce.tax_value</code> (FLOAT): The tax value in this event, represented in local currency with standard unit.</li><li><code>ecommerce.transaction_id</code> (STRING): The transaction ID of the ecommerce transaction.</li><li><code>ecommerce.unique_items</code> (INTEGER): The number of unique items in this event, based on item_id, item_name, and item_brand.</li></ul>
+<ul>
+  <li><code>ecommerce.total_item_quantity</code> (INTEGER): Total number of items in this event, which is the sum of items.quantity.</li>
+  <li><code>ecommerce.purchase_revenue_in_usd</code> (FLOAT): Purchase revenue of this event, represented in USD with standard unit. Populated for purchase event only.</li>
+  <li><code>ecommerce.purchase_revenue</code> (FLOAT): Purchase revenue of this event, represented in local currency with standard unit. Populated for purchase event only.</li>
+  <li><code>ecommerce.refund_value_in_usd</code> (FLOAT): The amount of refund in this event, represented in USD with standard unit. Populated for refund event only.</li>
+  <li><code>ecommerce.refund_value</code> (FLOAT): The amount of refund in this event, represented in local currency with standard unit. Populated for refund event only.</li>
+  <li><code>ecommerce.shipping_value_in_usd</code> (FLOAT): The shipping cost in this event, represented in USD with standard unit.</li>
+  <li><code>ecommerce.shipping_value</code> (FLOAT): The shipping cost in this event, represented in local currency.</li>
+  <li><code>ecommerce.tax_value_in_usd</code> (FLOAT): The tax value in this event, represented in USD with standard unit.</li>
+  <li><code>ecommerce.tax_value</code> (FLOAT): The tax value in this event, represented in local currency with standard unit.</li>
+  <li><code>ecommerce.transaction_id</code> (STRING): The transaction ID of the ecommerce transaction.</li>
+  <li><code>ecommerce.unique_items</code> (INTEGER): The number of unique items in this event, based on item_id, item_name, and item_brand.</li>
+</ul>
 <h2>items</h2>
 <p>The <code>items</code> RECORD contains information about items included in an event. It is repeated for each item.</p>
-<ul><li><code>items.item_id</code> (STRING): The ID of the item.</li><li><code>items.item_name</code> (STRING): The name of the item.</li><li><code>items.item_brand</code> (STRING): The brand of the item.</li><li><code>items.item_variant</code> (STRING): The variant of the item.</li><li><code>items.item_category</code> (STRING): The category of the item.</li><li><code>items.item_category2</code> (STRING): The sub category of the item.</li><li><code>items.item_category3</code> (STRING): The sub category of the item.</li><li><code>items.item_category4</code> (STRING): The sub category of the item.</li><li><code>items.item_category5</code> (STRING): The sub category of the item.</li><li><code>items.price_in_usd</code> (FLOAT): The price of the item, in USD with standard unit.</li><li><code>items.price</code> (FLOAT): The price of the item in local currency.</li><li><code>items.quantity</code> (INTEGER): The quantity of the item. Quantity set to 1 if not specified.</li><li><code>items.item_revenue_in_usd</code> (FLOAT): The revenue of this item, calculated as price_in_usd * quantity. It is populated for purchase events only, in USD with standard unit.</li><li><code>items.item_revenue</code> (FLOAT): The revenue of this item, calculated as price * quantity. It is populated for purchase events only, in local currency with standard unit.</li><li><code>items.item_refund_in_usd</code> (FLOAT): The refund value of this item, calculated as price_in_usd * quantity. It is populated for refund events only, in USD with standard unit.</li><li><code>items.item_refund</code> (FLOAT): The refund value of this item, calculated as price * quantity. It is populated for refund events only, in local currency with standard unit.</li><li><code>items.coupon</code> (STRING): Coupon code applied to this item.</li><li><code>items.affiliation</code> (STRING): A product affiliation to designate a supplying company or brick and mortar store location.</li><li><code>items.location_id</code> (STRING): The location associated with the item.</li><li><code>items.item_list_id</code> (STRING): The ID of the list in which the item was presented to the user.</li><li><code>items.item_list_name</code> (STRING): The name of the list in which the item was presented to the user.</li><li><code>items.item_list_index</code> (STRING): The position of the item in a list.</li><li><code>items.promotion_id</code> (STRING): The ID of a product promotion.</li><li><code>items.promotion_name</code> (STRING): The name of a product promotion.</li><li><code>items.creative_name</code> (STRING): The name of a creative used in a promotional spot.</li><li><code>items.creative_slot</code> (STRING): The name of a creative slot.</li></ul>
+<ul>
+  <li><code>items.item_id</code> (STRING): The ID of the item.</li>
+  <li><code>items.item_name</code> (STRING): The name of the item.</li>
+  <li><code>items.item_brand</code> (STRING): The brand of the item.</li>
+  <li><code>items.item_variant</code> (STRING): The variant of the item.</li>
+  <li><code>items.item_category</code> (STRING): The category of the item.</li>
+  <li><code>items.item_category2</code> (STRING): The sub category of the item.</li>
+  <li><code>items.item_category3</code> (STRING): The sub category of the item.</li>
+  <li><code>items.item_category4</code> (STRING): The sub category of the item.</li>
+  <li><code>items.item_category5</code> (STRING): The sub category of the item.</li>
+  <li><code>items.price_in_usd</code> (FLOAT): The price of the item, in USD with standard unit.</li>
+  <li><code>items.price</code> (FLOAT): The price of the item in local currency.</li>
+  <li><code>items.quantity</code> (INTEGER): The quantity of the item. Quantity set to 1 if not specified.</li>
+  <li><code>items.item_revenue_in_usd</code> (FLOAT): The revenue of this item, calculated as price_in_usd * quantity. It is populated for purchase events only, in USD with standard unit.</li>
+  <li><code>items.item_revenue</code> (FLOAT): The revenue of this item, calculated as price * quantity. It is populated for purchase events only, in local currency with standard unit.</li>
+  <li><code>items.item_refund_in_usd</code> (FLOAT): The refund value of this item, calculated as price_in_usd * quantity. It is populated for refund events only, in USD with standard unit.</li>
+  <li><code>items.item_refund</code> (FLOAT): The refund value of this item, calculated as price * quantity. It is populated for refund events only, in local currency with standard unit.</li>
+  <li><code>items.coupon</code> (STRING): Coupon code applied to this item.</li>
+  <li><code>items.affiliation</code> (STRING): A product affiliation to designate a supplying company or brick and mortar store location.</li>
+  <li><code>items.location_id</code> (STRING): The location associated with the item.</li>
+  <li><code>items.item_list_id</code> (STRING): The ID of the list in which the item was presented to the user.</li>
+  <li><code>items.item_list_name</code> (STRING): The name of the list in which the item was presented to the user.</li>
+  <li><code>items.item_list_index</code> (STRING): The position of the item in a list.</li>
+  <li><code>items.promotion_id</code> (STRING): The ID of a product promotion.</li>
+  <li><code>items.promotion_name</code> (STRING): The name of a product promotion.</li>
+  <li><code>items.creative_name</code> (STRING): The name of a creative used in a promotional spot.</li>
+  <li><code>items.creative_slot</code> (STRING): The name of a creative slot.</li>
+</ul>
 <h3>item_params RECORD (nested under items)</h3>
 <p>The <code>item_params</code> RECORD stores the custom item parameters that you defined.</p>
-<ul><li><code>items.item_params.key</code> (STRING): The name of the item parameter.</li><li><code>items.item_params.value</code> (RECORD): A record containing the item parameter’s value.</li><li><code>items.item_params.value.string_value</code> (STRING): If the item parameter is represented by a string, it is populated in this field.</li><li><code>items.item_params.value.int_value</code> (INTEGER): If the item parameter is represented by an integer, it is populated in this field.</li><li><code>items.item_params.value.double_value</code> (FLOAT): If the item parameter is represented by a double value, it is populated in this field.</li><li><code>items.item_params.value.float_value</code> (FLOAT): If the item parameter is represented by a floating point value, it is populated in this field.</li></ul>
+<ul>
+  <li><code>items.item_params.key</code> (STRING): The name of the item parameter.</li>
+  <li><code>items.item_params.value</code> (RECORD): A record containing the item parameter’s value.</li>
+  <li><code>items.item_params.value.string_value</code> (STRING): If the item parameter is represented by a string, it is populated in this field.</li>
+  <li><code>items.item_params.value.int_value</code> (INTEGER): If the item parameter is represented by an integer, it is populated in this field.</li>
+  <li><code>items.item_params.value.double_value</code> (FLOAT): If the item parameter is represented by a double value, it is populated in this field.</li>
+  <li><code>items.item_params.value.float_value</code> (FLOAT): If the item parameter is represented by a floating point value, it is populated in this field.</li>
+</ul>
 <h2>publisher (Early access only)</h2>
 <p>The publisher RECORD contains information about events sourced from a publisher integration related to the display of ads, that is, AdMob.</p>
-<ul><li><code>publisher</code> (RECORD): A record of publisher data coming from AdMob. This field is not populated in intraday tables and Fresh Daily BigQuery export.</li><li><code>publisher.ad_revenue_in_usd</code> (FLOAT): Estimated ad revenue resulting from this event, represented in USD. Populated for ad impression events only. This field is not populated in intraday tables and Fresh Daily BigQuery export.</li><li><code>publisher.ad_format</code> (STRING): Describes the way ads appeared and where they were located. Typical formats include ‘Interstitial’, ‘Banner’, ‘Rewarded’, and ‘Native advanced’. This field is not populated in intraday tables and Fresh Daily BigQuery export.</li><li><code>publisher.ad_source_name</code> (STRING): The source network that served an ad. Typical sources include, ‘AdMob Network’, ‘Meta audience Network’, and ‘Mediated house ads’. This field is not populated in intraday tables and Fresh Daily BigQuery export.</li><li><code>publisher.ad_unit_id</code> (STRING): The name you chose to describe this Ad unit. Ad units are containers that you place in your apps to show ads to users. This field is not populated in intraday tables and Fresh Daily BigQuery export.</li></ul>
+<ul>
+  <li><code>publisher</code> (RECORD): A record of publisher data coming from AdMob. This field is not populated in intraday tables and Fresh Daily BigQuery export.</li>
+  <li><code>publisher.ad_revenue_in_usd</code> (FLOAT): Estimated ad revenue resulting from this event, represented in USD. Populated for ad impression events only. This field is not populated in intraday tables and Fresh Daily BigQuery export.</li>
+  <li><code>publisher.ad_format</code> (STRING): Describes the way ads appeared and where they were located. Typical formats include ‘Interstitial’, ‘Banner’, ‘Rewarded’, and ‘Native advanced’. This field is not populated in intraday tables and Fresh Daily BigQuery export.</li>
+  <li><code>publisher.ad_source_name</code> (STRING): The source network that served an ad. Typical sources include, ‘AdMob Network’, ‘Meta audience Network’, and ‘Mediated house ads’. This field is not populated in intraday tables and Fresh Daily BigQuery export.</li>
+  <li><code>publisher.ad_unit_id</code> (STRING): The name you chose to describe this Ad unit. Ad units are containers that you place in your apps to show ads to users. This field is not populated in intraday tables and Fresh Daily BigQuery export.</li>
+</ul>
 <h1>Joins</h1>
-<ul><li><a href="../references/joins/events___ads_clickstats.html">Google Analytics Events to Google Ads Clicks</a> — join on <code>collected_traffic_source.gclid</code> to attach Google Ads data to events.</li></ul>
+<ul>
+  <li><a href="../references/joins/events___ads_clickstats.html">Google Analytics Events to Google Ads Clicks</a> — join on <code>collected_traffic_source.gclid</code> to attach Google Ads data to events.</li>
+</ul>
 <h1>Citations</h1>
-<ul><li><a href="https://developers.google.com/analytics/bigquery/web-ecommerce-demo-dataset">https://developers.google.com/analytics/bigquery/web-ecommerce-demo-dataset</a></li><li><a href="https://support.google.com/analytics/answer/7029846">https://support.google.com/analytics/answer/7029846</a></li><li><a href="https://developers.google.com/analytics/bigquery/basic-queries">https://developers.google.com/analytics/bigquery/basic-queries</a></li><li><a href="https://developers.google.com/analytics/bigquery/advanced-queries">https://developers.google.com/analytics/bigquery/advanced-queries</a></li></ul>
+<ul>
+  <li><cite><a href="https://developers.google.com/analytics/bigquery/web-ecommerce-demo-dataset">https://developers.google.com/analytics/bigquery/web-ecommerce-demo-dataset</a></cite></li>
+  <li><cite><a href="https://support.google.com/analytics/answer/7029846">https://support.google.com/analytics/answer/7029846</a></cite></li>
+  <li><cite><a href="https://developers.google.com/analytics/bigquery/basic-queries">https://developers.google.com/analytics/bigquery/basic-queries</a></cite></li>
+  <li><cite><a href="https://developers.google.com/analytics/bigquery/advanced-queries">https://developers.google.com/analytics/bigquery/advanced-queries</a></cite></li>
+</ul>
 </body>
 </html>

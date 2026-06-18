@@ -31,7 +31,7 @@ The transformation is deliberately a light touch — the whole point is how *lit
 | directory of `.md` files | directory of `.html` files |
 | YAML frontmatter | `<meta>` tags in `<head>` |
 | markdown body | `<body>` |
-| `[x](/path.md)` links | `<a href="/path.html">` |
+| `[x](relative/path.md)` links | `<a href="relative/path.html">` |
 | `index.md` (progressive disclosure) | `sitemap.html` |
 | `log.md` (update history) | `log.html` |
 | concept id (path minus `.md`) | the document's own URI — `file://…/path` or `https://host:port/path` |

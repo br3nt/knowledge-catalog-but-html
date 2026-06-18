@@ -9,14 +9,61 @@
   <link rel="describes" href="https://meta.stackexchange.com/questions/2677/database-schema-documentation-for-the-public-data-dump-and-sede">
   <meta name="keywords" content="post history, enum, moderation, schema, data dump">
   <meta name="last-modified" content="2026-05-28T23:33:44+00:00">
+  <link rel="up" href="sitemap.html">
   <style>body{font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem;color:#1a1a1a}h1{font-size:1.5rem;border-bottom:1px solid #eee;padding-bottom:.2rem}h2{font-size:1.2rem}table{border-collapse:collapse;width:100%;margin:1rem 0}th,td{border:1px solid #ddd;padding:.4rem .6rem;text-align:left}th{background:#f6f8fa}code{background:#f6f8fa;padding:.1rem .3rem;border-radius:3px;font:.9em ui-monospace,Menlo,Consolas,monospace}pre{background:#f6f8fa;padding:.8rem;overflow:auto;border-radius:6px}pre code{background:none;padding:0}a{color:#0366d6}</style>
 </head>
 <body>
+<nav class="breadcrumb"><a href="sitemap.html">Up to sitemap</a></nav>
 <p>This document defines the enumerated types for various events recorded in the <code>PostHistory</code> table, tracking changes and moderation actions on posts across Stack Exchange sites.</p>
-<ul><li><code>1</code>: Initial Title - initial title (questions only)</li><li><code>2</code>: Initial Body - initial post raw body text</li><li><code>3</code>: Initial Tags - initial list of tags (questions only)</li><li><code>4</code>: Edit Title - modified title (questions only)</li><li><code>5</code>: Edit Body - modified post body (raw markdown)</li><li><code>6</code>: Edit Tags - modified list of tags (questions only)</li><li><code>7</code>: Rollback Title - reverted title (questions only)</li><li><code>8</code>: Rollback Body - reverted body (raw markdown)</li><li><code>9</code>: Rollback Tags - reverted list of tags (questions only)</li><li><code>10</code>: Post Closed - post voted to be closed</li><li><code>11</code>: Post Reopened - post voted to be reopened</li><li><code>12</code>: Post Deleted - post voted to be removed</li><li><code>13</code>: Post Undeleted - post voted to be restored</li><li><code>14</code>: Post Locked - post locked by moderator</li><li><code>15</code>: Post Unlocked - post unlocked by moderator</li><li><code>16</code>: Community Owned - post now community owned</li><li><code>17</code>: Post Migrated - post migrated - now replaced by 35/36 (away/here)</li><li><code>18</code>: Question Merged - question merged with deleted question</li><li><code>19</code>: Question Protected - question was protected by a moderator.</li><li><code>20</code>: Question Unprotected - question was unprotected by a moderator.</li><li><code>21</code>: Post Disassociated - OwnerUserId removed from post by admin</li><li><code>22</code>: Question Unmerged - answers/votes restored to previously merged question</li><li><code>24</code>: Suggested Edit Applied</li><li><code>25</code>: Post Tweeted</li><li><code>31</code>: Comment discussion moved to chat</li><li><code>33</code>: Post notice added - <code>comment</code> contains foreign key to PostNotices</li><li><code>34</code>: Post notice removed - <code>comment</code> contains foreign key to PostNotices</li><li><code>35</code>: Post migrated away - replaces id 17</li><li><code>36</code>: Post migrated here - replaces id 17</li><li><code>37</code>: Post merge source</li><li><code>38</code>: Post merge destination</li><li><code>50</code>: Bumped by Community User</li><li><code>52</code>: Question became hot network question (main) / Hot Meta question (meta)</li><li><code>53</code>: Question removed from hot network/meta questions by a moderator</li><li><code>66</code>: Created from Ask Wizard</li></ul>
+<ul>
+  <li><code>1</code>: Initial Title - initial title (questions only)</li>
+  <li><code>2</code>: Initial Body - initial post raw body text</li>
+  <li><code>3</code>: Initial Tags - initial list of tags (questions only)</li>
+  <li><code>4</code>: Edit Title - modified title (questions only)</li>
+  <li><code>5</code>: Edit Body - modified post body (raw markdown)</li>
+  <li><code>6</code>: Edit Tags - modified list of tags (questions only)</li>
+  <li><code>7</code>: Rollback Title - reverted title (questions only)</li>
+  <li><code>8</code>: Rollback Body - reverted body (raw markdown)</li>
+  <li><code>9</code>: Rollback Tags - reverted list of tags (questions only)</li>
+  <li><code>10</code>: Post Closed - post voted to be closed</li>
+  <li><code>11</code>: Post Reopened - post voted to be reopened</li>
+  <li><code>12</code>: Post Deleted - post voted to be removed</li>
+  <li><code>13</code>: Post Undeleted - post voted to be restored</li>
+  <li><code>14</code>: Post Locked - post locked by moderator</li>
+  <li><code>15</code>: Post Unlocked - post unlocked by moderator</li>
+  <li><code>16</code>: Community Owned - post now community owned</li>
+  <li><code>17</code>: Post Migrated - post migrated - now replaced by 35/36 (away/here)</li>
+  <li><code>18</code>: Question Merged - question merged with deleted question</li>
+  <li><code>19</code>: Question Protected - question was protected by a moderator.</li>
+  <li><code>20</code>: Question Unprotected - question was unprotected by a moderator.</li>
+  <li><code>21</code>: Post Disassociated - OwnerUserId removed from post by admin</li>
+  <li><code>22</code>: Question Unmerged - answers/votes restored to previously merged question</li>
+  <li><code>24</code>: Suggested Edit Applied</li>
+  <li><code>25</code>: Post Tweeted</li>
+  <li><code>31</code>: Comment discussion moved to chat</li>
+  <li><code>33</code>: Post notice added - <code>comment</code> contains foreign key to PostNotices</li>
+  <li><code>34</code>: Post notice removed - <code>comment</code> contains foreign key to PostNotices</li>
+  <li><code>35</code>: Post migrated away - replaces id 17</li>
+  <li><code>36</code>: Post migrated here - replaces id 17</li>
+  <li><code>37</code>: Post merge source</li>
+  <li><code>38</code>: Post merge destination</li>
+  <li><code>50</code>: Bumped by Community User</li>
+  <li><code>52</code>: Question became hot network question (main) / Hot Meta question (meta)</li>
+  <li><code>53</code>: Question removed from hot network/meta questions by a moderator</li>
+  <li><code>66</code>: Created from Ask Wizard</li>
+</ul>
 <h2>Older Dumps (Likely no longer present)</h2>
-<ul><li><code>23</code>: Unknown dev related event</li><li><code>26</code>: Vote nullification by dev (ERM?)</li><li><code>27</code>: Post unmigrated/hidden moderator migration?</li><li><code>28</code>: Unknown suggestion event</li><li><code>29</code>: Unknown moderator event (possibly de-wikification?)</li><li><code>30</code>: Unknown event (too rare to guess)</li></ul>
+<ul>
+  <li><code>23</code>: Unknown dev related event</li>
+  <li><code>26</code>: Vote nullification by dev (ERM?)</li>
+  <li><code>27</code>: Post unmigrated/hidden moderator migration?</li>
+  <li><code>28</code>: Unknown suggestion event</li>
+  <li><code>29</code>: Unknown moderator event (possibly de-wikification?)</li>
+  <li><code>30</code>: Unknown event (too rare to guess)</li>
+</ul>
 <h1>Citations</h1>
-<ul><li><a href="https://meta.stackexchange.com/questions/2677/database-schema-documentation-for-the-public-data-dump-and-sede">Database schema documentation for the public data dump and SEDE</a></li></ul>
+<ul>
+  <li><cite><a href="https://meta.stackexchange.com/questions/2677/database-schema-documentation-for-the-public-data-dump-and-sede">Database schema documentation for the public data dump and SEDE</a></cite></li>
+</ul>
 </body>
 </html>
