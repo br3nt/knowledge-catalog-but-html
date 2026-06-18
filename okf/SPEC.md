@@ -368,12 +368,14 @@ date-grouped entries, newest first:
 ```
 
 Date headings SHOULD use the HTML `<time>` element with a machine-readable
-ISO 8601 `datetime` attribute. That value MAY be a plain date
-(`2026-05-22`) or a full timestamp with a time and UTC offset
-(`2026-05-22T14:30-07:00`) — so a scope updated several times in a single
-day can record each entry precisely, timezone included. (The `<time>`
-element happily carries the offset that the long-removed
-`<input type="datetime">` never could.) The human-visible heading text is
+`datetime` attribute. That value MAY be any HTML-compliant date and/or
+time — a plain date (`2026-05-22`), a full timestamp with a time and UTC
+offset (`2026-05-22T14:30-07:00`), or any of the other valid `<time>`
+forms (a month, a week, a time-of-day on its own) — so a scope updated
+several times in a single day can record each entry precisely, timezone
+included. (The `<time>` element happily carries the offset that the
+long-removed `<input type="datetime">` never could.) The human-visible
+heading text is
 free-form. Log entries are prose; the leading bold word (`Update`,
 `Creation`, `Deprecation`, etc.) is a convention, not a requirement.
 
