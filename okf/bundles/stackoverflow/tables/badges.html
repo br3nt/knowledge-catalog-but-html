@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Badges</title>
+  <meta name="type" content="BigQuery Table">
+  <meta name="description" content="This table contains information about badges awarded to users on the">
+  <link rel="describes" href="https://bigquery.googleapis.com/v2/projects/bigquery-public-data/datasets/stackoverflow/tables/badges">
+  <meta name="keywords" content="stackoverflow, badges, users, awards, schema, data dump">
+  <meta name="last-modified" content="2026-05-28T23:32:46+00:00">
+  <link rel="up" href="sitemap.html">
+  <style>body{font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem;color:#1a1a1a}h1{font-size:1.5rem;border-bottom:1px solid #eee;padding-bottom:.2rem}h2{font-size:1.2rem}table{border-collapse:collapse;width:100%;margin:1rem 0}th,td{border:1px solid #ddd;padding:.4rem .6rem;text-align:left}th{background:#f6f8fa}code{background:#f6f8fa;padding:.1rem .3rem;border-radius:3px;font:.9em ui-monospace,Menlo,Consolas,monospace}pre{background:#f6f8fa;padding:.8rem;overflow:auto;border-radius:6px}pre code{background:none;padding:0}a{color:#0366d6}</style>
+</head>
+<body>
+<nav class="breadcrumb"><a href="sitemap.html">Up to sitemap</a></nav>
+<p>The <code>badges</code> table records all badges awarded to users on the Stack Overflow Q&amp;A platform. Each row represents a single badge awarded, detailing its unique identifier, name, the date it was awarded, the ID of the user who received it, its class (e.g., gold, silver, bronze), and whether it is a tag-based badge. The data spans from October 26, 2016, up to November 24, 2022. This table can be joined with the <a href="users.html">users</a> table on <code>user_id</code> to get more information about the badge recipients.</p>
+<h1>Schema</h1>
+<ul>
+  <li><code>id</code> (INTEGER) - Unique identifier for the badge award.</li>
+  <li><code>name</code> (STRING) - Name of the badge.</li>
+  <li><code>date</code> (TIMESTAMP) - Timestamp when the badge was awarded (e.g., <code>2008-09-15T08:55:03.923</code>).</li>
+  <li><code>user_id</code> (INTEGER) - Identifier of the user who received the badge.</li>
+  <li><code>class</code> (INTEGER) - The class of the badge. See the <a href="../references/badge_classes.html">Badge Classes reference</a> for possible values.</li>
+  <li><code>tag_based</code> (BOOLEAN) - <code>True</code> if the badge is for a tag, otherwise it is a named badge.</li>
+</ul>
+<h1>Common query patterns</h1>
+<pre><code>SELECT
+    name,
+    COUNT(*) AS badge_count
+  FROM
+    `bigquery-public-data.stackoverflow.badges`
+  GROUP BY
+    name
+  ORDER BY
+    badge_count DESC
+  LIMIT 5;</code></pre>
+<pre><code>SELECT
+    b.name,
+    b.date
+  FROM
+    `bigquery-public-data.stackoverflow.badges` AS b
+    JOIN `bigquery-public-data.stackoverflow.users` AS u ON b.user_id = u.id
+  WHERE
+    u.display_name = \'Jon Skeet\'
+  ORDER BY
+    b.date DESC;</code></pre>
+<pre><code>SELECT
+    DATE(date) AS award_date,
+    COUNT(*) AS badges_awarded
+  FROM
+    `bigquery-public-data.stackoverflow.badges`
+  GROUP BY
+    award_date
+  ORDER BY
+    award_date DESC
+  LIMIT 10;</code></pre>
+<h1>Citations</h1>
+<ol>
+  <li><cite><a href="https://bigquery.googleapis.com/v2/projects/bigquery-public-data/datasets/stackoverflow/tables/badges">BigQuery Public Data: stackoverflow.badges</a></cite></li>
+  <li><cite><a href="https://stackoverflow.com/">Stack Overflow</a></cite></li>
+  <li><cite><a href="https://meta.stackexchange.com/questions/2677/database-schema-documentation-for-the-public-data-dump-and-sede">Database schema documentation for the public data dump and SEDE</a></cite></li>
+</ol>
+</body>
+</html>

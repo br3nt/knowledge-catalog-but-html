@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BigQuery sample dataset for Google Analytics ecommerce web implementation</title>
+  <meta name="type" content="BigQuery Dataset">
+  <meta name="description" content="A sample of obfuscated Google Analytics BigQuery event export data for">
+  <link rel="describes" href="https://bigquery.googleapis.com/v2/projects/bigquery-public-data/datasets/ga4_obfuscated_sample_ecommerce">
+  <meta name="keywords" content="ecommerce, web analytics, Google Analytics, BigQuery, public dataset">
+  <meta name="last-modified" content="2026-05-28T22:49:59+00:00">
+  <link rel="up" href="sitemap.html">
+  <style>body{font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem;color:#1a1a1a}h1{font-size:1.5rem;border-bottom:1px solid #eee;padding-bottom:.2rem}h2{font-size:1.2rem}table{border-collapse:collapse;width:100%;margin:1rem 0}th,td{border:1px solid #ddd;padding:.4rem .6rem;text-align:left}th{background:#f6f8fa}code{background:#f6f8fa;padding:.1rem .3rem;border-radius:3px;font:.9em ui-monospace,Menlo,Consolas,monospace}pre{background:#f6f8fa;padding:.8rem;overflow:auto;border-radius:6px}pre code{background:none;padding:0}a{color:#0366d6}</style>
+</head>
+<body>
+<nav class="breadcrumb"><a href="sitemap.html">Up to sitemap</a></nav>
+<h1>Overview</h1>
+<p>The <code>ga4_obfuscated_sample_ecommerce</code> dataset contains obfuscated Google Analytics BigQuery event export data for three months (November 2020 to January 2021) from the Google Merchandise Store. This public dataset is available in BigQuery and emulates a real-world dataset.</p>
+<h1>Pre-requisites</h1>
+<p>To work with this dataset, you need access to a Google Cloud project with the BigQuery API enabled. You can use BigQuery Sandbox mode or the Free usage tier for exploration and sample queries.</p>
+<h1>Limitations</h1>
+<p>The dataset contains obfuscated data with placeholder values like <code>&lt;Other&gt;</code>, <code>NULL</code>, and <code>''</code>. Due to obfuscation, the internal consistency of the dataset might be somewhat limited. It cannot be compared to the Google Analytics Demo Account.</p>
+<h1>Using the dataset</h1>
+<p>You can access the <code>ga4_obfuscated_sample_ecommerce</code> dataset via the BigQuery UI in the Cloud Console.</p>
+<h2>Sample Query</h2>
+<p>The following query shows the number of unique events, users, and days in the dataset:</p>
+<pre><code>SELECT
+  COUNT(*) AS event_count,
+  COUNT(DISTINCT user_pseudo_id) AS user_count,
+  COUNT(DISTINCT event_date) AS day_count
+FROM `bigquery-public-data.ga4_obfuscated_sample_ecommerce.events_*`</code></pre>
+<h1>Citations</h1>
+<ul>
+  <li><cite><a href="https://developers.google.com/analytics/bigquery/web-ecommerce-demo-dataset">https://developers.google.com/analytics/bigquery/web-ecommerce-demo-dataset</a></cite></li>
+</ul>
+</body>
+</html>
